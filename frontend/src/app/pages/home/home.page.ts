@@ -328,6 +328,50 @@ export class HomePage implements AfterViewInit, OnDestroy {
       });
     }
 
+    // ── Custom Mouse Cursor ──────────────────────────────────────────
+    const cursorDot = document.querySelector('.custom-cursor-dot') as HTMLElement;
+    const cursorCircle = document.querySelector('.custom-cursor-circle') as HTMLElement;
+    
+    if (cursorDot && cursorCircle) {
+      window.addEventListener('mousemove', (e) => {
+        cursorDot.style.left = `${e.clientX}px`;
+        cursorDot.style.top = `${e.clientY}px`;
+        cursorCircle.style.left = `${e.clientX}px`;
+        cursorCircle.style.top = `${e.clientY}px`;
+      });
+      
+      const hoverElements = document.querySelectorAll('a, button, .project-card, .skill-category-card, .service-card');
+      hoverElements.forEach(el => {
+        el.addEventListener('mouseenter', () => cursorCircle.classList.add('hovered'));
+        el.addEventListener('mouseleave', () => cursorCircle.classList.remove('hovered'));
+      });
+    }
+
+    // ── Scroll Reveal Animation ──────────────────────────────────────
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    const revealElements = document.querySelectorAll('.reveal, .service-card, .project-card, .skill-category-card');
+    revealElements.forEach((el) => {
+      el.classList.add('reveal'); // Ensure class is present for CSS
+      revealObserver.observe(el);
+    });
+
+    // ── Hero Parallax Effect ─────────────────────────────────────────
+    const heroParallaxContainer = document.querySelector('.hero-visual') as HTMLElement;
+    if (heroParallaxContainer) {
+      window.addEventListener('mousemove', (e) => {
+        const x = (window.innerWidth - e.pageX * 2) / 90;
+        const y = (window.innerHeight - e.pageY * 2) / 90;
+        heroParallaxContainer.style.transform = `translateX(${x}px) translateY(${y}px)`;
+      });
+    }
+
     // ── 3D Tilt Effect on Project Cards ──────────────────────────────
     const tiltElements = this.host.nativeElement.querySelectorAll('.project-card');
     tiltElements.forEach((el: HTMLElement) => {
