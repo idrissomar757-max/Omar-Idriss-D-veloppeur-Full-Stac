@@ -440,6 +440,27 @@
     </div>
   </section>
 
+  <!-- ── Testimonials ────────────────────────────── -->
+  <section id="testimonials" class="content-section reveal" aria-labelledby="testimonials-title">
+    <div class="section-heading">
+      <p class="eyebrow">Témoignages</p>
+      <h2 id="testimonials-title">Ce qu'ils en disent.</h2>
+      <p>Quelques retours de personnes avec qui j'ai collaboré.</p>
+    </div>
+
+    <div class="testimonial-grid">
+      @for (testimonial of visibleTestimonials(); track testimonial.id; let i = $index) {
+        <blockquote [style.--i]="i">
+          <p>"{{ testimonial.content }}"</p>
+          <footer>
+            <strong>{{ testimonial.client_name }}</strong>
+            <span>★★★★★</span>
+          </footer>
+        </blockquote>
+      }
+    </div>
+  </section>
+
   <!-- ── Contact ─────────────────────────────────── -->
   <section id="contact" class="contact-section reveal" aria-labelledby="contact-title">
     <div class="contact-copy">
