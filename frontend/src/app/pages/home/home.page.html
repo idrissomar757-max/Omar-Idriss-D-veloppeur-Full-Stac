@@ -452,7 +452,8 @@
   </section>
 
   <!-- ── Testimonials ────────────────────────────── -->
-  <section id="testimonials" class="content-section reveal" aria-labelledby="testimonials-title">
+  @if (visibleTestimonials().length > 0) {
+    <section id="testimonials" class="content-section reveal" aria-labelledby="testimonials-title">
     <div class="section-heading">
       <p class="eyebrow">Témoignages</p>
       <h2 id="testimonials-title">Ce qu'ils en disent.</h2>
@@ -476,6 +477,7 @@
       }
     </div>
   </section>
+  }
 
   <!-- ── Contact ─────────────────────────────────── -->
   <section id="contact" class="contact-section reveal" aria-labelledby="contact-title">
