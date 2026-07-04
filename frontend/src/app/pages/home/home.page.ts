@@ -107,6 +107,16 @@ export class HomePage implements AfterViewInit, OnDestroy {
       start_date: '2023-09-01',
       description: 'Formation approfondie en ingénierie logicielle, développement web/mobile et systèmes d\'information.',
     },
+    {
+      id: 3,
+      type: 'EDUCATION',
+      title: 'Baccalauréat en Sciences Économiques et Gestion',
+      company: 'Ministère de l\'Éducation',
+      location: 'Tunisie',
+      start_date: '2023-09-01',
+      end_date: '2024-06-01',
+      description: 'Obtention du baccalauréat tunisien en section Sciences Économiques et Gestion.',
+    },
   ];
 
   protected readonly fallbackCertifications = [
