@@ -122,16 +122,23 @@ export class HomePage implements AfterViewInit, OnDestroy {
   protected readonly fallbackCertifications = [
     {
       id: 1,
-      name: 'Certification Développeur Frontend (React / Angular)',
-      issuer: 'LinkedIn Learning / Coursera',
-      date: '2025',
+      name: 'Certification Français',
+      issuer: 'Certification',
+      date: '2024 - 2025',
       url: 'https://www.linkedin.com/in/omar-idriss-a76217365/'
     },
     {
       id: 2,
-      name: 'Fondamentaux du Génie Logiciel',
-      issuer: 'LinkedIn',
-      date: '2024',
+      name: 'Cisco Packet Tracer',
+      issuer: 'Cisco',
+      date: '2025 - 2026',
+      url: 'https://www.linkedin.com/in/omar-idriss-a76217365/'
+    },
+    {
+      id: 3,
+      name: 'Introduction à l\'IA moderne',
+      issuer: 'Formation IA',
+      date: '2025 - 2026',
       url: 'https://www.linkedin.com/in/omar-idriss-a76217365/'
     }
   ];

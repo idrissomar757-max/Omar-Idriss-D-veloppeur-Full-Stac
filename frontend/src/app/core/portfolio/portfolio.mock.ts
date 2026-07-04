@@ -125,4 +125,44 @@ export const FALLBACK_PROJECTS: Project[] = [
         "/assets/projects/clubify-screenshot-23.png"
       ]
     },
+    {
+      id: 4,
+      title: 'Cafe Nord',
+      slug: 'cafe-nord',
+      description: 'Site web de réservation de tables avec espace client et back-office admin.',
+      is_featured: true,
+      is_published: true,
+      sort_order: 4,
+      type: 'WEB',
+      cover_image: '/assets/projects/cafe-nord-main.png',
+      problem: 'Besoin d\'un système complet pour gérer les réservations de tables et le suivi de la clientèle pour un café.',
+      solution: 'Création d\'un site web full-stack avec espace client pour réserver, et un back-office pour la gestion des utilisateurs et statistiques.',
+      key_features: [
+        "Réservation de tables",
+        "Espace client dédié",
+        "Back-office administrateur avec statistiques",
+        "Gestion des utilisateurs et messages"
+      ],
+      screenshots: []
+    },
+    {
+      id: 5,
+      title: 'Platform Adventure',
+      slug: 'platform-adventure',
+      description: 'Jeu de plateforme 2D avec niveaux, score, ennemis et objets bonus.',
+      is_featured: false,
+      is_published: true,
+      sort_order: 5,
+      type: 'GAME',
+      cover_image: '/assets/projects/platform-adventure-main.png',
+      problem: 'Projet académique nécessitant la création d\'un jeu complet.',
+      solution: 'Développement sous Unity en C# d\'un jeu avec des mécaniques de saut, collisions, timer, et conditions de victoire.',
+      key_features: [
+        "Mécaniques de saut et collisions",
+        "Gestion du timer, vies et score",
+        "Ennemis et objets bonus",
+        "Conditions de victoire et Game Over"
+      ],
+      screenshots: []
+    }
 ];

@@ -46,7 +46,7 @@ export interface Project {
   is_featured?: boolean;
   is_published?: boolean;
   sort_order?: number;
-  type?: 'DESKTOP' | 'WEB' | 'CAMPUS' | null;
+  type?: 'DESKTOP' | 'WEB' | 'CAMPUS' | 'GAME' | null;
   // Champs détaillés pour la page du projet
   problem?: string | null;
   solution?: string | null;
