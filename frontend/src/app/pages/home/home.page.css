@@ -1131,6 +1131,25 @@ a {
   border-top: 1px solid var(--l);
 }
 
+.github-stats {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-start;
+  opacity: 0.9;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.github-stats:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.github-stats img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
 /* ─── Content Section cards ─────────────────────────────────────── */
 
 .content-section {
