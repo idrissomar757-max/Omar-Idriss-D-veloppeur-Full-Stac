@@ -3,6 +3,7 @@ export interface TranslationSet {
   greeting: string;
   introduction: string;
   bio: string;
+  relocationBadge: string;
   signature: string;
   downloadCV: string;
   contactMe: string;
