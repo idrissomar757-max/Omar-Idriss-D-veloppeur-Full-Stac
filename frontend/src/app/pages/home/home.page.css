@@ -892,6 +892,46 @@ a {
   transform: scale(1.0);
 }
 
+/* ── Tech Marquee ──────────────────────────────────── */
+.tech-marquee-wrapper {
+  overflow: hidden;
+  background: rgba(169, 135, 69, 0.03);
+  border-top: 1px solid rgba(169, 135, 69, 0.1);
+  border-bottom: 1px solid rgba(169, 135, 69, 0.1);
+  padding: 12px 0;
+  margin-top: 40px;
+}
+
+.tech-marquee {
+  display: flex;
+  width: max-content;
+  animation: scroll-marquee 20s linear infinite;
+}
+
+.tech-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.tech-marquee span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--t);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.tech-marquee span.dot {
+  color: var(--g);
+}
+
+@keyframes scroll-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
 /* ─── Section Jump ──────────────────────────────────────────────── */
 
 .section-jump {
