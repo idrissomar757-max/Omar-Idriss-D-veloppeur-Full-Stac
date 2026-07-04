@@ -1,0 +1,257 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.auth-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  overflow: hidden;
+  color: #f5f2ed;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(178, 151, 94, 0.18), transparent 28rem),
+    radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.06), transparent 22rem),
+    #151515;
+}
+
+.auth-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at center, #000 0%, transparent 72%);
+}
+
+.auth-panel {
+  position: relative;
+  width: min(100%, 620px);
+  min-height: 600px;
+  display: grid;
+  place-items: center;
+}
+
+.panel-frame,
+.panel-frame::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.018);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.42);
+}
+
+.panel-frame::before {
+  inset: 12px;
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.012);
+  box-shadow: none;
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 390px);
+  display: grid;
+  gap: 22px;
+  padding: 56px 0 40px;
+}
+
+.brand {
+  display: flex;
+  justify-content: center;
+}
+
+.brand-mark {
+  width: 164px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 12px 24px rgba(255, 255, 255, 0.08));
+}
+
+.copy {
+  text-align: center;
+}
+
+.copy h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 4vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.copy p {
+  max-width: 330px;
+  margin: 10px auto 0;
+  color: rgba(245, 242, 237, 0.58);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.mode-switch button,
+.switch-copy button {
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+}
+
+.mode-switch button {
+  min-height: 36px;
+  border-radius: 6px;
+  color: rgba(245, 242, 237, 0.58);
+}
+
+.mode-switch button.is-active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.fields {
+  display: grid;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field span {
+  color: rgba(245, 242, 237, 0.72);
+  font-size: 0.76rem;
+}
+
+.field input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 7px;
+  outline: 0;
+  background: rgba(255, 255, 255, 0.055);
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.field input::placeholder {
+  color: rgba(245, 242, 237, 0.36);
+}
+
+.field input:focus {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.045);
+}
+
+.field small,
+.server-error {
+  color: #ffb8a9;
+  font-size: 0.76rem;
+}
+
+.terms {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(245, 242, 237, 0.62);
+  font-size: 0.78rem;
+}
+
+.terms input {
+  width: 18px;
+  height: 18px;
+  accent-color: #f5f2ed;
+}
+
+.server-error {
+  margin: -4px 0 0;
+  line-height: 1.45;
+}
+
+.primary-action {
+  min-height: 48px;
+  width: min(100%, 190px);
+  justify-self: center;
+  color: #111111;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  background: #f5f2ed;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.primary-action:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(255, 255, 255, 0.1);
+}
+
+.primary-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.switch-copy {
+  margin: -6px 0 0;
+  color: rgba(245, 242, 237, 0.54);
+  text-align: center;
+  font-size: 0.84rem;
+}
+
+.switch-copy button {
+  padding: 0;
+  color: #ffffff;
+}
+
+@media (max-width: 680px) {
+  .auth-page {
+    padding: 0;
+  }
+
+  .auth-panel {
+    width: 100%;
+    min-height: 100dvh;
+    padding: 24px 18px;
+  }
+
+  .panel-frame,
+  .panel-frame::before {
+    border-radius: 0;
+    border-inline: 0;
+  }
+
+  .auth-card {
+    width: 100%;
+    padding: 32px 0;
+  }
+}

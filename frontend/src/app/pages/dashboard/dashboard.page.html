@@ -1,0 +1,259 @@
+<main class="dash">
+
+  <!-- ── Sidebar ─────────────────────────────────── -->
+  <aside class="dash-sidebar">
+    <div class="dash-brand">
+      <img src="/assets/omar-idriss-logo.png" alt="Omar Idriss" />
+      <span>Dashboard</span>
+    </div>
+
+    <nav class="dash-nav" aria-label="Navigation dashboard">
+      <button [class.active]="activeTab() === 'overview'"   (click)="setTab('overview')">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 11l8-8 8 8M4 9v8h4v-5h4v5h4V9"/></svg>
+        Vue d'ensemble
+      </button>
+      <button [class.active]="activeTab() === 'projects'"   (click)="setTab('projects')">
+        <svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="3" width="7" height="9" rx="1"/><rect x="11" y="3" width="7" height="5" rx="1"/><rect x="11" y="10" width="7" height="7" rx="1"/><rect x="2" y="14" width="7" height="3" rx="1"/></svg>
+        Projets
+        @if (stats()?.projects) {
+          <span class="dash-badge">{{ stats()!.projects }}</span>
+        }
+      </button>
+      <button [class.active]="activeTab() === 'skills'"     (click)="setTab('skills')">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM6 8a2 2 0 11-4 0 2 2 0 014 0zM15.35 17c.08-.272.15-.55.15-.837A5.163 5.163 0 0010 11a5.163 5.163 0 00-5.5 5.163c0 .286.07.565.15.837h10.7z"/></svg>
+        Compétences
+        @if (stats()?.skills) {
+          <span class="dash-badge">{{ stats()!.skills }}</span>
+        }
+      </button>
+      <button [class.active]="activeTab() === 'messages'"   (click)="setTab('messages')">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v7a2 2 0 01-2 2H6l-4 4V5z"/></svg>
+        Messages
+        @if (stats()?.unread) {
+          <span class="dash-badge is-alert">{{ stats()!.unread }}</span>
+        }
+      </button>
+    </nav>
+
+    <div class="dash-user">
+      <div class="dash-avatar">{{ auth.currentUser?.name?.charAt(0)?.toUpperCase() || 'O' }}</div>
+      <div>
+        <strong>{{ auth.currentUser?.name || 'Omar Idriss' }}</strong>
+        <small>{{ auth.currentUser?.email }}</small>
+      </div>
+      <button class="dash-logout" (click)="logout()" title="Déconnexion">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 001 1h8a1 1 0 001-1v-2a1 1 0 10-2 0v1H4V5h6v1a1 1 0 102 0V4a1 1 0 00-1-1H3z"/><path d="M13.293 7.293a1 1 0 011.414 0L17 9.586l-2.293 2.293a1 1 0 01-1.414-1.414L14.586 9.5H9a1 1 0 110-2h5.586l-1.293-1.293a1 1 0 010-1.414z"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ────────────────────────────── -->
+  <div class="dash-content">
+
+    <!-- Loading state -->
+    @if (isLoading()) {
+      <div class="dash-loading" aria-busy="true">
+        <span class="dash-spin"></span>
+        <p>Chargement des données…</p>
+      </div>
+    }
+
+    <!-- ── Overview Tab ────────────────────────────── -->
+    @if (!isLoading() && activeTab() === 'overview') {
+      <section class="dash-section" aria-labelledby="overview-title">
+        <header class="dash-section-head">
+          <div>
+            <h1 id="overview-title">Bonjour, {{ auth.currentUser?.name ? auth.currentUser.name.split(' ')[0] : 'Omar' }} 👋</h1>
+            <p>Vue d'ensemble de votre portfolio</p>
+          </div>
+          <a class="dash-link-btn" href="/home" target="_blank">Voir le site →</a>
+        </header>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span>Projets</span>
+            <strong>{{ stats()?.projects ?? 0 }}</strong>
+            <small>{{ stats()?.projects === 1 ? '1 publiée' : (stats()?.projects ?? 0) + ' au total' }}</small>
+          </div>
+          <div class="stat-card">
+            <span>Compétences</span>
+            <strong>{{ stats()?.skills ?? 0 }}</strong>
+            <small>référencées</small>
+          </div>
+          <div class="stat-card">
+            <span>Messages</span>
+            <strong>{{ stats()?.messages ?? 0 }}</strong>
+            <small>{{ stats()?.unread ? stats()!.unread + ' non lu(s)' : 'tous lus' }}</small>
+          </div>
+          <div class="stat-card">
+            <span>Demandes</span>
+            <strong>{{ stats()?.requests ?? 0 }}</strong>
+            <small>clients</small>
+          </div>
+        </div>
+
+        <!-- Recent messages preview -->
+        @if (sortedMessages().length > 0) {
+          <div class="dash-panel">
+            <div class="dash-panel-head">
+              <h2>Messages récents</h2>
+              <button class="dash-text-btn" (click)="setTab('messages')">Voir tout →</button>
+            </div>
+            <div class="dash-list">
+              @for (msg of sortedMessages().slice(0, 3); track msg.id) {
+                <div class="dash-list-row" [class.unread]="!msg.is_read">
+                  <div class="dash-list-main">
+                    <strong>{{ msg.name }}</strong>
+                    <span>{{ msg.subject || 'Sans objet' }}</span>
+                  </div>
+                  <small>{{ formatDate(msg.created_at) }}</small>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </section>
+    }
+
+    <!-- ── Projects Tab ────────────────────────────── -->
+    @if (!isLoading() && activeTab() === 'projects') {
+      <section class="dash-section" aria-labelledby="projects-title">
+        <header class="dash-section-head">
+          <div>
+            <h1 id="projects-title">Projets</h1>
+            <p>{{ data()?.projects?.length ?? 0 }} projet(s) au total</p>
+          </div>
+        </header>
+
+        @if ((data()?.projects ?? []).length === 0) {
+          <div class="dash-empty">
+            <p>Aucun projet trouvé. Ajoutez-en depuis le backend.</p>
+          </div>
+        } @else {
+          <div class="dash-panel">
+            <div class="dash-table-wrap">
+              <table class="dash-table" aria-label="Liste des projets">
+                <thead>
+                  <tr>
+                    <th>Titre</th>
+                    <th>Technologies</th>
+                    <th>Statut</th>
+                    <th>Featured</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (project of data()!.projects; track project.id) {
+                    <tr>
+                      <td>
+                        <strong>{{ project.title }}</strong>
+                        <small>{{ project.slug }}</small>
+                      </td>
+                      <td>
+                        <div class="tag-list">
+                          @for (tech of getTechnologies(project); track tech) {
+                            <span class="tag">{{ tech }}</span>
+                          }
+                        </div>
+                      </td>
+                      <td>
+                        <span class="status-pill" [class.is-active]="project.is_published !== false">
+                          {{ project.is_published !== false ? 'Publié' : 'Brouillon' }}
+                        </span>
+                      </td>
+                      <td>
+                        <span class="status-pill" [class.is-active]="project.is_featured">
+                          {{ project.is_featured ? 'Oui' : 'Non' }}
+                        </span>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        }
+      </section>
+    }
+
+    <!-- ── Skills Tab ──────────────────────────────── -->
+    @if (!isLoading() && activeTab() === 'skills') {
+      <section class="dash-section" aria-labelledby="skills-title">
+        <header class="dash-section-head">
+          <div>
+            <h1 id="skills-title">Compétences</h1>
+            <p>{{ data()?.skills?.length ?? 0 }} compétence(s) référencée(s)</p>
+          </div>
+        </header>
+
+        @if ((data()?.skills ?? []).length === 0) {
+          <div class="dash-empty">
+            <p>Aucune compétence trouvée. Ajoutez-en depuis le backend.</p>
+          </div>
+        } @else {
+          <div class="dash-panel">
+            <div class="skills-dash-grid">
+              @for (skill of data()!.skills; track skill.id) {
+                <div class="skill-dash-card">
+                  <div class="skill-dash-head">
+                    <div>
+                      <span class="skill-category">{{ skill.category || 'Skill' }}</span>
+                      <strong>{{ skill.name }}</strong>
+                    </div>
+                    <span class="skill-level">{{ skill.level }}%</span>
+                  </div>
+                  <div class="skill-bar-wrap">
+                    <div class="skill-bar-fill" [style.width.%]="skill.level"></div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </section>
+    }
+
+    <!-- ── Messages Tab ────────────────────────────── -->
+    @if (!isLoading() && activeTab() === 'messages') {
+      <section class="dash-section" aria-labelledby="messages-title">
+        <header class="dash-section-head">
+          <div>
+            <h1 id="messages-title">Messages</h1>
+            <p>{{ sortedMessages().length }} message(s)
+              @if (stats()?.unread) { · <strong class="highlight">{{ stats()!.unread }} non lu(s)</strong> }
+            </p>
+          </div>
+        </header>
+
+        @if (sortedMessages().length === 0) {
+          <div class="dash-empty">
+            <p>Aucun message reçu pour l'instant.</p>
+          </div>
+        } @else {
+          <div class="dash-panel">
+            <div class="message-list">
+              @for (msg of sortedMessages(); track msg.id) {
+                <div class="message-card" [class.unread]="!msg.is_read">
+                  <div class="message-card-head">
+                    <div>
+                      <strong>{{ msg.name }}</strong>
+                      <span class="message-email">{{ msg.email }}</span>
+                    </div>
+                    <div class="message-meta">
+                      @if (!msg.is_read) { <span class="unread-dot" aria-label="Non lu"></span> }
+                      <small>{{ formatDate(msg.created_at) }}</small>
+                    </div>
+                  </div>
+                  @if (msg.subject) {
+                    <p class="message-subject">{{ msg.subject }}</p>
+                  }
+                  <p class="message-body">{{ msg.message }}</p>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </section>
+    }
+
+  </div>
+</main>
