@@ -4,6 +4,7 @@ export interface TranslationSet {
   introduction: string;
   bio: string;
   signature: string;
+  downloadCV: string;
   contactMe: string;
   viewProjects: string;
   about: string;
