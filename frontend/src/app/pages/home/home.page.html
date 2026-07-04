@@ -56,7 +56,13 @@
   <!-- ── Hero ───────────────────────────────────── -->
   <section id="top" class="hero-section" aria-labelledby="home-title">
     <div class="hero-copy">
-      <p class="eyebrow">{{ t('eyebrow') }}</p>
+      <div class="eyebrow-container">
+        <p class="eyebrow">{{ t('eyebrow') }}</p>
+        <div class="relocation-badge">
+          <span class="pulse-dot"></span>
+          {{ t('relocationBadge') }}
+        </div>
+      </div>
       <h1 id="home-title">
         <span class="word-line"><span>{{ t('greeting') }}</span></span>
         <span class="word-line"><span>{{ t('introduction') }}</span></span>
@@ -65,12 +71,6 @@
         <strong class="typing-role">{{ currentRole() }}</strong><span class="typing-cursor">|</span><br>
         {{ profile()?.bio || t('bio') }}
       </p>
-      
-      <div class="relocation-badge">
-        <span class="pulse-dot"></span>
-        {{ t('relocationBadge') }}
-      </div>
-      
       <div class="signature">{{ t('signature') }}</div>
 
       <div class="hero-actions" aria-label="Actions principales">
