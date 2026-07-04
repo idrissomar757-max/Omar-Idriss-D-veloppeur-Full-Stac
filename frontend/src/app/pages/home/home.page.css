@@ -2886,3 +2886,52 @@ html {
 .hero-visual {
   transition: transform 0.1s ease-out;
 }
+
+/* ── Radar Chart Animations ── */
+.radar-polygon {
+  animation: radar-pulse 3s ease-in-out infinite alternate;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@keyframes radar-pulse {
+  0% { transform: scale(0.98); fill: rgba(169, 135, 69, 0.1); stroke-width: 1.5; }
+  100% { transform: scale(1.02); fill: rgba(169, 135, 69, 0.3); stroke-width: 3; filter: drop-shadow(0 0 8px rgba(169, 135, 69, 0.6)); }
+}
+
+.radar-node {
+  animation: node-pulse 2s ease-in-out infinite alternate;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.radar-node.node-1 { animation-delay: 0s; }
+.radar-node.node-2 { animation-delay: 0.5s; }
+.radar-node.node-3 { animation-delay: 1s; }
+.radar-node.node-4 { animation-delay: 1.5s; }
+
+@keyframes node-pulse {
+  0% { transform: scale(0.8); fill: var(--g); filter: drop-shadow(0 0 2px var(--g)); }
+  100% { transform: scale(1.5); fill: #fff; filter: drop-shadow(0 0 10px var(--g)); }
+}
+
+.radar-sweep {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 180px; height: 180px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 70%, rgba(169, 135, 69, 0.5) 100%);
+  animation: radar-spin 4s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.radar-svg {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes radar-spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}

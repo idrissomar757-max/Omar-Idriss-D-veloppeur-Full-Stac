@@ -290,7 +290,8 @@
             <div class="radar-header">
               <h3>CORE COMPETENCIES</h3>
             </div>
-            <div class="radar-chart-container">
+            <div class="radar-chart-container" style="position: relative;">
+              <div class="radar-sweep"></div>
               <svg viewBox="0 0 200 200" class="radar-svg">
                 <!-- Grid -->
                 <polygon points="100,20 180,100 100,180 20,100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
@@ -302,11 +303,11 @@
                 <!-- Data Polygon (The orange radar) -->
                 <!-- Values: Software Eng (top) 85%, AI (right) 60%, Product Design (bottom) 70%, System Arch (left) 80% -->
                 <!-- Center is 100,100. Max radius is 80 -->
-                <polygon points="100,32 148,100 100,156 36,100" fill="rgba(169, 135, 69, 0.15)" stroke="var(--g)" stroke-width="2"/>
-                <circle cx="100" cy="32" r="4" fill="var(--g)"/>
-                <circle cx="148" cy="100" r="4" fill="var(--g)"/>
-                <circle cx="100" cy="156" r="4" fill="var(--g)"/>
-                <circle cx="36" cy="100" r="4" fill="var(--g)"/>
+                <polygon class="radar-polygon" points="100,32 148,100 100,156 36,100" fill="rgba(169, 135, 69, 0.15)" stroke="var(--g)" stroke-width="2"/>
+                <circle class="radar-node node-1" cx="100" cy="32" r="4" fill="var(--g)"/>
+                <circle class="radar-node node-2" cx="148" cy="100" r="4" fill="var(--g)"/>
+                <circle class="radar-node node-3" cx="100" cy="156" r="4" fill="var(--g)"/>
+                <circle class="radar-node node-4" cx="36" cy="100" r="4" fill="var(--g)"/>
                 <!-- Labels -->
                 <text x="100" y="12" fill="rgba(255,255,255,0.5)" font-size="8" text-anchor="middle" font-family="monospace">SOFTWARE</text>
                 <text x="100" y="22" fill="rgba(255,255,255,0.5)" font-size="8" text-anchor="middle" font-family="monospace">ENGINEERING</text>
