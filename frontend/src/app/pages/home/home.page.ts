@@ -232,7 +232,10 @@ export class HomePage implements AfterViewInit, OnDestroy {
       )
       .subscribe((data) => {
         this.profile.set(data.profiles[0] ?? null);
-        this.experiences.set(this.withFallback(this.dedupeExperiences(this.sortExperiences(data.experiences)), this.fallbackExperiences));
+        
+        // Merge backend experiences with fallback experiences so they both appear
+        const mergedExperiences = [...(data.experiences || []), ...this.fallbackExperiences];
+        this.experiences.set(this.dedupeExperiences(this.sortExperiences(mergedExperiences)));
         this.projects.set(this.withFallback(this.sortByOrder(data.projects), this.fallbackProjects));
         this.services.set(this.withFallback(this.sortByOrder(data.services), this.fallbackServices));
         this.testimonials.set(this.withFallback(data.testimonials, this.fallbackTestimonials));
