@@ -1461,6 +1461,57 @@ a {
   transform: translate(2px, -2px);
 }
 
+.project-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.project-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.project-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.demo-btn {
+  background: rgba(169, 135, 69, 0.15);
+  color: var(--g);
+  border: 1px solid rgba(169, 135, 69, 0.4);
+}
+
+.demo-btn:hover {
+  background: rgba(169, 135, 69, 0.3);
+  box-shadow: 0 0 10px rgba(169, 135, 69, 0.5);
+  transform: translateY(-2px);
+}
+
+.github-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--t);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.github-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
 /* ── Cartes en cascade — chaque article a --i pour le délai ── */
 .card-grid article {
   background: var(--bg);
