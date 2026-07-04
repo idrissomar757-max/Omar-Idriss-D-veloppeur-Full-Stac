@@ -172,6 +172,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
     {
       id: 1,
       client_name: 'Client portfolio',
+      client_role: 'Directeur d\'Agence',
       content: 'Une interface propre, lisible et livree avec une vraie attention aux details.',
       rating: 5,
       is_published: true,
@@ -179,6 +180,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
     {
       id: 2,
       client_name: 'Projet web',
+      client_role: 'Chef de Projet',
       content: 'Omar comprend vite le besoin et transforme les idees en experience claire.',
       rating: 5,
       is_published: true,

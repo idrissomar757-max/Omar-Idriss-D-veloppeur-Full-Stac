@@ -464,8 +464,13 @@
         <blockquote [style.--i]="i">
           <p>"{{ testimonial.content }}"</p>
           <footer>
-            <strong>{{ testimonial.client_name }}</strong>
-            <span>★★★★★</span>
+            <div class="author-info">
+              <strong>{{ testimonial.client_name }}</strong>
+              @if (testimonial.client_role) {
+                <span class="client-role">{{ testimonial.client_role }}</span>
+              }
+            </div>
+            <span class="stars">★★★★★</span>
           </footer>
         </blockquote>
       }

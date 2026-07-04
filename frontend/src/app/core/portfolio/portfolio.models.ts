@@ -70,6 +70,7 @@ export interface Testimonial {
   id: number;
   user_id?: number | null;
   client_name: string;
+  client_role?: string;
   client_avatar?: string | null;
   content: string;
   rating?: number | null;

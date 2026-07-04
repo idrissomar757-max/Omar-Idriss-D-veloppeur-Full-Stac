@@ -2054,12 +2054,23 @@ a {
   gap: 12px;
 }
 
+.testimonial-grid blockquote footer .author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .testimonial-grid blockquote footer strong {
   color: #ffffff;
   font-size: 0.84rem;
 }
 
-.testimonial-grid blockquote footer span {
+.testimonial-grid blockquote footer .client-role {
+  color: rgba(238, 233, 223, 0.6);
+  font-size: 0.72rem;
+}
+
+.testimonial-grid blockquote footer span.stars {
   color: var(--g);
   font-size: 0.78rem;
   animation: textGlow 2.5s ease-in-out infinite;
