@@ -646,6 +646,13 @@ export class HomePage implements AfterViewInit, OnDestroy {
     return 'Valeur invalide.';
   }
 
+  protected scrollToTop(): void {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+
   protected getTechnologies(project: Project): string[] {
     if (Array.isArray(project.technologies)) {
       return project.technologies;
