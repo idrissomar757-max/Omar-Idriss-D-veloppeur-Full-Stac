@@ -1532,9 +1532,9 @@ a {
 }
 
 .skill-category-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 69, 0, 0.3); /* Orange accent */
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(169, 135, 69, 0.4); /* Gold accent */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(169, 135, 69, 0.05);
 }
 
 .card-header {
@@ -1548,19 +1548,19 @@ a {
   width: 56px;
   height: 56px;
   background: #050505; /* Very dark inner background */
-  border: 2px solid #ff4500; /* Distinct orange border */
+  border: 2px solid var(--g); /* Gold border */
   border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ff4500; /* Orange icon */
+  color: var(--g); /* Gold icon */
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: inset 0 0 10px rgba(255, 69, 0, 0.1);
+  box-shadow: inset 0 0 10px rgba(169, 135, 69, 0.15);
 }
 
 .skill-category-card:hover .icon-wrapper {
-  border-color: #ff5500;
-  box-shadow: inset 0 0 15px rgba(255, 69, 0, 0.2), 0 0 15px rgba(255, 69, 0, 0.2);
+  border-color: var(--g);
+  box-shadow: inset 0 0 15px rgba(169, 135, 69, 0.3), 0 0 15px rgba(169, 135, 69, 0.3);
   transform: scale(1.05);
 }
 
