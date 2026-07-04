@@ -48,11 +48,11 @@ export class HomePage implements AfterViewInit, OnDestroy {
     },
     {
       id: 2,
-      title: 'Backend',
+      title: 'Backend & Architecture',
       number: '02',
-      description: 'Designing modular application logic, RESTful controllers, and scalable server-side systems using standard frameworks.',
+      description: 'Designing modular application logic, RESTful controllers, clean code architecture (MVC), and scalable server-side systems.',
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>',
-      tags: ['Node.js / Express', 'ASP.NET Core MVC', 'Spring Boot', 'PHP / MySQL', 'JavaFX']
+      tags: ['Node.js / Express', 'ASP.NET Core MVC', 'Spring Boot', 'Clean Code Principles']
     },
     {
       id: 3,
@@ -72,11 +72,11 @@ export class HomePage implements AfterViewInit, OnDestroy {
     },
     {
       id: 5,
-      title: 'Tools & Platforms',
+      title: 'DevOps & Tooling',
       number: '05',
-      description: 'Configuring version control systems, cloud hosting, development sandboxes, and game development engines.',
+      description: 'Configuring CI/CD pipelines, version control systems, cloud hosting, and robust development environments.',
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>',
-      tags: ['Git', 'Vercel', 'Angular', 'Unity (C#)', 'Replit']
+      tags: ['Git / GitHub Actions', 'Vercel / Cloud Deployment', 'Agile / Scrum', 'Angular']
     },
     {
       id: 6,
