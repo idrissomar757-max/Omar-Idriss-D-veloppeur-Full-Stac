@@ -20,7 +20,10 @@ export const FALLBACK_PROJECTS: Project[] = [
         "Attendance and tuition payment tracker",
         "Secure role-based database access control"
       ],
-      impact: 'Reduced administrative data entry time by 40% and unified records for over 1,000 students in a single academic year.',
+      impact: {
+        title: 'Impact & Results',
+        points: ['Reduced administrative data entry time by 40%', 'Unified records for over 1,000 students in a single academic year']
+      },
       screenshots: [
         "/assets/projects/scolaria-screenshot-1.png",
         "/assets/projects/scolaria-screenshot-2.png",
@@ -48,7 +51,10 @@ export const FALLBACK_PROJECTS: Project[] = [
         "Automatic email/notification alert updates",
         "Comprehensive customer reservation logging"
       ],
-      impact: 'Increased client booking throughput by 35%, eliminated double-bookings, and reduced no-shows by 20% using automated alerts.',
+      impact: {
+        title: 'Key Outcomes',
+        points: ['Increased client booking throughput by 35%', 'Eliminated double-bookings', 'Reduced no-shows by 20% using automated alerts']
+      },
       screenshots: [
         "/assets/projects/matchup-screenshot-1.png",
         "/assets/projects/matchup-screenshot-2.png",
