@@ -1,0 +1,18 @@
+﻿# Dependencies
+node_modules/
+vendor/
+
+# Build
+dist/
+frontend/dist/
+frontend/.angular/
+
+# Environment
+.env
+.env.backup
+.env.production
+
+# System
+.DS_Store
+Thumbs.db
+*.log

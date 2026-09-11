@@ -1,6 +1,6 @@
-import { Component, inject, OnInit, signal, AfterViewInit, ElementRef, OnDestroy } from '@angular/core';
+import { Component, inject, OnInit, signal, AfterViewInit, ElementRef, OnDestroy, HostListener } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { Title } from '@angular/platform-browser';
 import { PortfolioService } from '../../core/portfolio/portfolio.service';
 import { Project } from '../../core/portfolio/portfolio.models';
 import { ThemeService } from '../../core/theme/theme.service';
@@ -8,7 +8,7 @@ import { ThemeService } from '../../core/theme/theme.service';
 @Component({
   selector: 'app-project-details',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink],
   templateUrl: './project-details.page.html',
   styleUrl: './project-details.page.css'
 })
@@ -16,13 +16,32 @@ export class ProjectDetailsPage implements OnInit, AfterViewInit, OnDestroy {
   private route = inject(ActivatedRoute);
   private portfolio = inject(PortfolioService);
   private theme = inject(ThemeService);
+  private titleService = inject(Title);
   private host = inject(ElementRef);
-  
-  private scrollListener: any;
+
+  private scrollListener: (() => void) | null = null;
 
   protected project = signal<Project | null>(null);
   protected isLoading = signal(true);
   protected darkMode = this.theme.darkMode;
+  protected selectedImage = signal<string | null>(null);
+
+  openLightbox(image: string): void {
+    this.selectedImage.set(image);
+    document.body.style.overflow = 'hidden';
+  }
+
+  closeLightbox(): void {
+    this.selectedImage.set(null);
+    document.body.style.overflow = '';
+  }
+
+  @HostListener('window:keydown.escape')
+  onEscape(): void {
+    if (this.selectedImage()) {
+      this.closeLightbox();
+    }
+  }
 
   ngOnInit(): void {
     const slug = this.route.snapshot.paramMap.get('slug');
@@ -32,8 +51,11 @@ export class ProjectDetailsPage implements OnInit, AfterViewInit, OnDestroy {
           const found = data.projects.find(p => p.slug === slug);
           this.project.set(found || null);
           this.isLoading.set(false);
+          // Titre dynamique par projet
+          if (found) {
+            this.titleService.setTitle(`${found.title} — Omar Idriss | Portfolio`);
+          }
           window.scrollTo(0, 0);
-          
           setTimeout(() => this.setupAnimations(), 100);
         },
         error: () => {
@@ -55,6 +77,7 @@ export class ProjectDetailsPage implements OnInit, AfterViewInit, OnDestroy {
     if (this.scrollListener) {
       window.removeEventListener('scroll', this.scrollListener);
     }
+    document.body.style.overflow = '';
   }
 
   private setupAnimations(): void {

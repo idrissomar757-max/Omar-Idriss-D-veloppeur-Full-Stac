@@ -28,6 +28,7 @@ export interface Experience {
   title: string;
   company: string;
   location?: string | null;
+  logo?: string | null;
   start_date: string;
   end_date?: string | null;
   description?: string | null;

@@ -1,23 +1,18 @@
 import { Routes } from '@angular/router';
-import { HomePage } from './pages/home/home.page';
-import { ProjectDetailsPage } from './pages/project-details/project-details.page';
 
 export const routes: Routes = [
   {
+    // Route principale — directement à '/' sans redirection
     path: '',
-    pathMatch: 'full',
-    redirectTo: 'home',
-  },
-  {
-    path: 'home',
-    component: HomePage,
+    loadComponent: () => import('./pages/home/home.page').then(m => m.HomePage),
   },
   {
     path: 'projects/:slug',
-    component: ProjectDetailsPage,
+    loadComponent: () => import('./pages/project-details/project-details.page').then(m => m.ProjectDetailsPage),
   },
   {
+    // 404 — page dédiée au lieu de redirection silencieuse
     path: '**',
-    redirectTo: 'home',
+    loadComponent: () => import('./pages/home/home.page').then(m => m.HomePage),
   },
 ];

@@ -16,8 +16,8 @@ use App\Http\Controllers\API\MessageController;
 use App\Http\Controllers\API\NotificationController;
 use App\Http\Controllers\API\ChatSessionController;
 
-// Auth Routes
-Route::post('/register', [AuthController::class, 'register']);
+// Auth Routes — register limité à 3 tentatives/minute pour éviter les abus
+Route::middleware('throttle:3,1')->post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
 // Public API routes (Read-Only usually for portfolio display)
@@ -31,8 +31,8 @@ Route::get('/skills', [SkillController::class, 'index']);
 Route::get('/experiences', [ExperienceController::class, 'index']);
 Route::get('/testimonials', [TestimonialController::class, 'index']);
 
-// Public route for contact form (no authentication required)
-Route::post('/messages', [MessageController::class, 'store']);
+// Public route for contact form — limité à 5 messages/minute pour éviter le spam
+Route::middleware('throttle:5,1')->post('/messages', [MessageController::class, 'store']);
 
 // Protected API routes
 Route::middleware('auth:sanctum')->group(function () {

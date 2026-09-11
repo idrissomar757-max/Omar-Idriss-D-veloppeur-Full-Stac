@@ -81,7 +81,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
     {
       id: 6,
       title: 'Soft Skills',
-      number: '07',
+      number: '06',
       description: 'Leading cross-functional teams, communicating across cultures, and driving entrepreneurial initiatives from concept to execution.',
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
       tags: ['Project Leadership (Chef de projet, 4-person team)', 'Screenplay Writing & Acting', 'Multilingual — 5 languages', 'Entrepreneurial Mindset']
@@ -95,18 +95,12 @@ export class HomePage implements AfterViewInit, OnDestroy {
       title: 'Stagiaire PFA',
       company: 'EDS',
       location: 'Sfax',
-      start_date: '2025-01-01',
-      description: 'Stage de Projet de Fin d\'Année (PFA). Développement et intégration de solutions logicielles.',
+      logo: 'assets/eds-logo.png',
+      start_date: '2026-06-22',
+      end_date: '2026-07-22',
+      description: 'Stage de Projet de Fin d\'Année (PFA). Développement et intégration de solutions logicielles. ✅ Certifié — validation officielle du stage.',
     },
-    {
-      id: 1,
-      type: 'EDUCATION',
-      title: 'Licence en Génie Logiciel et Système d\'Information',
-      company: 'IIT (Institut International de Technologie)',
-      location: 'Sfax',
-      start_date: '2023-09-01',
-      description: 'Formation approfondie en ingénierie logicielle, développement web/mobile et systèmes d\'information.',
-    },
+
     {
       id: 3,
       type: 'EDUCATION',
@@ -129,16 +123,37 @@ export class HomePage implements AfterViewInit, OnDestroy {
     },
     {
       id: 2,
-      name: 'Cisco Packet Tracer',
-      issuer: 'Cisco',
-      date: '2025 - 2026',
+      name: 'Premiers pas avec Cisco Packet Tracer',
+      issuer: 'Cisco Networking Academy',
+      date: 'Juin 2026',
       url: 'https://www.linkedin.com/in/omar-idriss-a76217365/'
     },
     {
       id: 3,
       name: 'Introduction à l\'IA moderne',
-      issuer: 'Formation IA',
-      date: '2025 - 2026',
+      issuer: 'Cisco Networking Academy',
+      date: 'Juin 2026',
+      url: 'https://www.linkedin.com/in/omar-idriss-a76217365/'
+    },
+    {
+      id: 4,
+      name: 'JavaScript Essentials 1',
+      issuer: 'Cisco Networking Academy',
+      date: 'Août 2026',
+      url: 'https://www.linkedin.com/in/omar-idriss-a76217365/'
+    },
+    {
+      id: 5,
+      name: 'Python Essentials 1',
+      issuer: 'Cisco Networking Academy',
+      date: 'Juil 2026',
+      url: 'https://www.linkedin.com/in/omar-idriss-a76217365/'
+    },
+    {
+      id: 6,
+      name: 'Introduction to Cybersecurity',
+      issuer: 'Cisco Networking Academy',
+      date: 'Juin 2026',
       url: 'https://www.linkedin.com/in/omar-idriss-a76217365/'
     }
   ];
@@ -193,7 +208,8 @@ export class HomePage implements AfterViewInit, OnDestroy {
   protected readonly visibleProjects = computed(() =>
     this.projects()
       .filter((project) => project.is_published !== false)
-      .slice(0, 3),
+      .sort((a, b) => (a.sort_order ?? 99) - (b.sort_order ?? 99))
+      .slice(0, 5),
   );
   protected readonly visibleServices = computed(() =>
     this.services()
@@ -526,24 +542,27 @@ export class HomePage implements AfterViewInit, OnDestroy {
       };
 
       window.addEventListener('mousemove', onMouseMove);
-      
+
+      // Store rAF id to cancel on destroy — prevents infinite loop memory leak
+      let rafId: number;
       const animateCircle = () => {
         circleX += (mouseX - circleX) * 0.15;
         circleY += (mouseY - circleY) * 0.15;
         circle.style.transform = `translate(calc(${circleX}px - 50%), calc(${circleY}px - 50%))`;
-        requestAnimationFrame(animateCircle);
+        rafId = requestAnimationFrame(animateCircle);
       };
-      animateCircle();
+      rafId = requestAnimationFrame(animateCircle);
 
       const interactables = document.querySelectorAll('a, button, input, textarea, .project-card, .skill-card-3d, .filter-btn');
       interactables.forEach(el => {
         el.addEventListener('mouseenter', () => circle.classList.add('hovered'));
         el.addEventListener('mouseleave', () => circle.classList.remove('hovered'));
       });
-      
-      // Cleanup on destroy
+
+      // Cleanup on destroy — remove listener AND cancel animation loop
       this.destroyRef.onDestroy(() => {
         window.removeEventListener('mousemove', onMouseMove);
+        cancelAnimationFrame(rafId);
       });
     }
   }
@@ -676,9 +695,15 @@ export class HomePage implements AfterViewInit, OnDestroy {
   }
 
   protected formatPeriod(experience: Experience): string {
+    if (experience.end_date) {
+      // Affiche Mois Année pour les stages/périodes courtes
+      const start = this.formatMonthYear(experience.start_date);
+      const end = this.formatMonthYear(experience.end_date);
+      return `${start} - ${end}`;
+    }
+    // Affiche seulement l'année pour les postes en cours
     const start = this.formatYear(experience.start_date);
-    const end = experience.end_date ? this.formatYear(experience.end_date) : 'Aujourd’hui';
-    return `${start} - ${end}`;
+    return `${start} - Aujourd'hui`;
   }
 
   protected get mailtoHref(): string {
@@ -730,5 +755,11 @@ export class HomePage implements AfterViewInit, OnDestroy {
   private formatYear(value: string): string {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? value : String(date.getFullYear());
+  }
+
+  private formatMonthYear(value: string): string {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return value;
+    return date.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
   }
 }

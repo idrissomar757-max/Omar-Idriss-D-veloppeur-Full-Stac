@@ -9,7 +9,7 @@ export const FALLBACK_PROJECTS: Project[] = [
       technologies: ["Java", "JavaFX", "MySQL", "JDBC"],
       is_featured: true,
       is_published: true,
-      sort_order: 1,
+      sort_order: 2,
       type: 'DESKTOP',
       cover_image: '/assets/projects/scolaria-main.png',
       problem: 'Educational institutions often face administrative bottlenecks when tracking student grades, staff assignments, tuition status, and attendance using separate spreadsheets.',
@@ -164,5 +164,95 @@ export const FALLBACK_PROJECTS: Project[] = [
         "Conditions de victoire et Game Over"
       ],
       screenshots: []
+    },
+    {
+      id: 6,
+      title: 'Drivana',
+      slug: 'drivana',
+      description: 'Application web de location de voitures full-stack avec interface client moderne et back-office administrateur, construite avec Angular, Laravel et MySQL.',
+      technologies: ['Angular', 'Laravel', 'MySQL'],
+      is_featured: true,
+      is_published: true,
+      sort_order: 1,
+      type: 'WEB',
+      cover_image: '/assets/projects/drivana-main.png',
+      problem: 'Les agences de location de voitures manquent souvent d\'une solution numérique centralisée pour gérer leur flotte, les réservations clients et le suivi des disponibilités en temps réel.',
+      solution: 'Une application web full-stack avec Angular en front-end, Laravel en back-end et MySQL comme base de données, permettant aux clients de réserver des véhicules en ligne et aux administrateurs de gérer la flotte et les réservations.',
+      key_features: [
+        'Catalogue de véhicules avec filtres et disponibilité en temps réel',
+        'Système de réservation en ligne avec confirmation',
+        'Espace client : historique des locations et profil',
+        'Back-office admin : gestion des véhicules, réservations et utilisateurs',
+        'Authentification sécurisée via API REST Laravel',
+        'Interface responsive et moderne avec Angular'
+      ],
+      impact: {
+        title: 'Résultats clés',
+        points: [
+          'Automatisation complète du processus de réservation',
+          'Réduction du temps de gestion administrative de la flotte',
+          'Expérience client fluide de bout en bout'
+        ]
+      },
+      screenshots: [
+        '/assets/projects/drivana-screenshot-1.png',
+        '/assets/projects/drivana-screenshot-2.png',
+        '/assets/projects/drivana-screenshot-3.png',
+        '/assets/projects/drivana-screenshot-4.png',
+        '/assets/projects/drivana-screenshot-5.png',
+        '/assets/projects/drivana-screenshot-6.png',
+        '/assets/projects/drivana-screenshot-7.png',
+        '/assets/projects/drivana-screenshot-8.png',
+        '/assets/projects/drivana-screenshot-9.png',
+        '/assets/projects/drivana-screenshot-10.png',
+        '/assets/projects/drivana-screenshot-11.png',
+        '/assets/projects/drivana-screenshot-12.png',
+        '/assets/projects/drivana-screenshot-13.png'
+      ]
+    },
+    {
+      id: 7,
+      title: 'DineCraft',
+      slug: 'dinecraft',
+      description: 'Plateforme web pour restaurants et cafés permettant la réservation de tables, d\'événements et de fêtes, avec un espace client et un dashboard administrateur complet.',
+      technologies: ['Angular', 'Laravel', 'MySQL'],
+      is_featured: true,
+      is_published: true,
+      sort_order: 3,
+      type: 'WEB',
+      cover_image: '/assets/projects/dinecraft-main.jpg',
+      problem: 'Les restaurants et cafés gèrent encore manuellement les réservations de tables et d\'événements, entraînant des erreurs de planification, des doubles réservations et une mauvaise expérience client.',
+      solution: 'Une plateforme web full-stack qui centralise la gestion des réservations de tables, d\'événements et de fêtes privées, avec un espace client intuitif et un dashboard admin puissant pour piloter l\'activité.',
+      key_features: [
+        'Réservation de tables en ligne avec gestion des créneaux en temps réel',
+        'Organisation d\'événements et fêtes privées (anniversaires, mariages…)',
+        'Espace client : historique des réservations, profil, notifications',
+        'Dashboard admin : gestion des tables, réservations, menus et statistiques',
+        'Système de confirmation par email',
+        'Interface responsive et moderne'
+      ],
+      impact: {
+        title: 'Résultats clés',
+        points: [
+          'Élimination des doubles réservations grâce à la gestion en temps réel',
+          'Expérience client digitalisée de bout en bout',
+          'Gain de temps administratif significatif pour les gérants'
+        ]
+      },
+      screenshots: [
+        '/assets/projects/dinecraft-screenshot-1.png',
+        '/assets/projects/dinecraft-screenshot-2.png',
+        '/assets/projects/dinecraft-screenshot-3.png',
+        '/assets/projects/dinecraft-screenshot-4.png',
+        '/assets/projects/dinecraft-screenshot-5.png',
+        '/assets/projects/dinecraft-screenshot-6.png',
+        '/assets/projects/dinecraft-screenshot-7.png',
+        '/assets/projects/dinecraft-screenshot-8.png',
+        '/assets/projects/dinecraft-screenshot-9.png',
+        '/assets/projects/dinecraft-screenshot-10.png',
+        '/assets/projects/dinecraft-screenshot-11.png',
+        '/assets/projects/dinecraft-screenshot-12.png',
+        '/assets/projects/dinecraft-screenshot-13.png'
+      ]
     }
 ];

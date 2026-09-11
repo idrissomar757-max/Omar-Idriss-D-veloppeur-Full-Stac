@@ -32,10 +32,10 @@
 
     <div class="nav-controls">
       <div class="lang-switch" role="group" aria-label="Language selection">
-        <button (click)="setLanguage('fr')" [class.is-active]="currentLanguage() === 'fr'">FR</button>
-        <button (click)="setLanguage('en')" [class.is-active]="currentLanguage() === 'en'">EN</button>
-        <button (click)="setLanguage('ar')" [class.is-active]="currentLanguage() === 'ar'">AR</button>
-        <button (click)="setLanguage('de')" [class.is-active]="currentLanguage() === 'de'">DE</button>
+        <button type="button" (click)="setLanguage('fr')" [class.is-active]="currentLanguage() === 'fr'">FR</button>
+        <button type="button" (click)="setLanguage('en')" [class.is-active]="currentLanguage() === 'en'">EN</button>
+        <button type="button" (click)="setLanguage('ar')" [class.is-active]="currentLanguage() === 'ar'">AR</button>
+        <button type="button" (click)="setLanguage('de')" [class.is-active]="currentLanguage() === 'de'">DE</button>
       </div>
 
       <button class="theme-toggle" (click)="toggleTheme()" aria-label="Toggle theme">
@@ -405,10 +405,37 @@
         <article [style.--i]="i">
           <span>{{ formatPeriod(experience) }}</span>
           <div>
-            <h3>{{ experience.title }}</h3>
-            <strong>{{ experience.company }}{{ experience.location ? ' · ' + experience.location : '' }}</strong>
+            <div class="exp-header">
+              @if (experience.logo) {
+                <img
+                  [src]="experience.logo"
+                  [alt]="experience.company + ' logo'"
+                  class="company-logo"
+                />
+              }
+              <div>
+                <h3>{{ experience.title }}</h3>
+                <strong>{{ experience.company }}{{ experience.location ? ' · ' + experience.location : '' }}</strong>
+              </div>
+            </div>
             @if (experience.description) {
               <p>{{ experience.description }}</p>
+            }
+            @if (experience.description && experience.description.includes('Certifié')) {
+              <a
+                href="https://www.linkedin.com/in/omar-idriss-a76217365/"
+                target="_blank"
+                class="certified-badge"
+                title="Voir la validation sur LinkedIn"
+              >
+                <span class="certified-badge__glow"></span>
+                <svg class="certified-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <span class="certified-badge__text">Certifié</span>
+                <span class="certified-badge__arrow">↗</span>
+              </a>
             }
           </div>
         </article>
@@ -426,7 +453,7 @@
 
     <div class="testimonial-grid">
       @for (cert of certifications(); track cert.id; let i = $index) {
-        <blockquote class="certification-card" [style.--i]="i">
+        <article class="certification-card" [style.--i]="i">
           <div class="cert-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -439,7 +466,7 @@
             <span>{{ cert.date }}</span>
           </footer>
           <a [href]="cert.url" target="_blank" class="cert-link">Voir sur LinkedIn</a>
-        </blockquote>
+        </article>
       }
     </div>
   </section>
@@ -455,7 +482,7 @@
 
     <div class="testimonial-grid">
       @for (testimonial of visibleTestimonials(); track testimonial.id; let i = $index) {
-        <blockquote [style.--i]="i">
+        <blockquote class="certification-card" [style.--i]="i">
           <p>"{{ testimonial.content }}"</p>
           <footer>
             <div class="author-info">

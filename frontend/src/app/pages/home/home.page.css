@@ -1968,6 +1968,118 @@ a {
   line-height: 1.65;
 }
 
+.exp-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.company-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: contain;
+  padding: 3px;
+  background: #ffffff;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  border: 1.5px solid rgba(169, 135, 69, 0.35);
+}
+
+.timeline-list article:hover .company-logo {
+  transform: scale(1.08);
+  box-shadow: 0 0 16px rgba(169, 135, 69, 0.3), 0 4px 14px rgba(0,0,0,0.4);
+  border-color: rgba(169, 135, 69, 0.65);
+}
+
+/* ── Certified Badge ─────────────────────────────────────────────── */
+.certified-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 8px 16px 8px 12px;
+  background: linear-gradient(135deg, rgba(169, 135, 69, 0.12), rgba(169, 135, 69, 0.04));
+  border: 1px solid rgba(169, 135, 69, 0.45);
+  border-radius: 999px;
+  color: var(--g);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+/* Pulse ring */
+.certified-badge::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  border: 1px solid rgba(169, 135, 69, 0.5);
+  animation: certPulse 2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes certPulse {
+  0%   { transform: scale(1);    opacity: 0.8; }
+  70%  { transform: scale(1.08); opacity: 0;   }
+  100% { transform: scale(1.08); opacity: 0;   }
+}
+
+/* Shimmer sweep */
+.certified-badge__glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(169, 135, 69, 0.25) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.certified-badge:hover .certified-badge__glow {
+  transform: translateX(100%);
+}
+
+/* Icon */
+.certified-badge__icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 4px rgba(169, 135, 69, 0.7));
+}
+
+/* Arrow */
+.certified-badge__arrow {
+  font-size: 0.72rem;
+  opacity: 0.7;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Hover state */
+.certified-badge:hover {
+  background: linear-gradient(135deg, rgba(169, 135, 69, 0.22), rgba(169, 135, 69, 0.08));
+  border-color: rgba(169, 135, 69, 0.75);
+  box-shadow: 0 0 18px rgba(169, 135, 69, 0.25), 0 4px 16px rgba(0,0,0,0.3);
+  transform: translateY(-1px) scale(1.03);
+  color: #f0c060;
+}
+
+.certified-badge:hover .certified-badge__arrow {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
 /* ─── Testimonials ──────────────────────────────────────────────── */
 
 .testimonial-grid {
@@ -2121,7 +2233,7 @@ a {
 
 .testimonial-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 24px;
 }
 

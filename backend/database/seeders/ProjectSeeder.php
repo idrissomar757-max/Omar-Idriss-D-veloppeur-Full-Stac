@@ -48,6 +48,32 @@ class ProjectSeeder extends Seeder
             'cover_image' => '/assets/projects/clubify.jpg',
         ]);
 
+        Project::create([
+            'title' => 'Drivana',
+            'slug' => 'drivana',
+            'description' => 'Application web de location de voitures full-stack avec interface client moderne et back-office administrateur, construite avec Angular, Laravel et MySQL.',
+            'content' => 'Plateforme web de location de voitures avec gestion de flotte et réservations en temps réel.',
+            'technologies' => ['Angular', 'Laravel', 'MySQL'],
+            'is_featured' => true,
+            'is_published' => true,
+            'sort_order' => 1,
+            'type' => 'WEB',
+            'cover_image' => '/assets/projects/drivana-main.png',
+        ]);
+
+        Project::create([
+            'title' => 'DineCraft',
+            'slug' => 'dinecraft',
+            'description' => 'Plateforme web pour restaurants et cafés permettant la réservation de tables, d\'événements et de fêtes, avec un espace client et un dashboard administrateur complet.',
+            'content' => 'Plateforme web pour restaurants et cafés avec réservation en ligne et dashboard administrateur.',
+            'technologies' => ['Angular', 'Laravel', 'MySQL'],
+            'is_featured' => true,
+            'is_published' => true,
+            'sort_order' => 3,
+            'type' => 'WEB',
+            'cover_image' => '/assets/projects/dinecraft-main.jpg',
+        ]);
+
         $this->command->info('Projects seeded successfully!');
     }
 }

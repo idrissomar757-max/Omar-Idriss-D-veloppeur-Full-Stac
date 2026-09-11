@@ -189,19 +189,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 9. Testimonials
-        Testimonial::updateOrCreate(
-            [
-                'user_id' => $user->id,
-                'client_name' => 'John Doe',
-            ],
-            [
-                'content' => 'Travail remarquable, respect des délais et qualité au top.',
-                'rating' => 5,
-                'is_published' => true,
-            ]
-        );
-        
+
         $this->command->info('Database seeded successfully!');
     }
 }
