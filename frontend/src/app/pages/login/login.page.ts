@@ -3,12 +3,13 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
+import { BrandComponent } from '../../shared/brand/brand.component';
 
 type AuthMode = 'login' | 'register';
 
 @Component({
   selector: 'app-login-page',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, BrandComponent],
   templateUrl: './login.page.html',
   styleUrl: './login.page.css',
 })
@@ -19,8 +20,12 @@ export class LoginPage {
   protected readonly mode = signal<AuthMode>('login');
   protected readonly isLoading = signal(false);
   protected readonly serverError = signal('');
-  protected readonly title = computed(() => (this.mode() === 'login' ? 'Connexion' : 'Créer un compte'));
-  protected readonly actionLabel = computed(() => (this.mode() === 'login' ? 'Se connecter' : 'Créer le compte'));
+  protected readonly title = computed(() =>
+    this.mode() === 'login' ? 'Connexion' : 'Créer un compte',
+  );
+  protected readonly actionLabel = computed(() =>
+    this.mode() === 'login' ? 'Se connecter' : 'Créer le compte',
+  );
   protected readonly switchLabel = computed(() =>
     this.mode() === 'login' ? 'Créer un compte' : 'J’ai déjà un compte',
   );

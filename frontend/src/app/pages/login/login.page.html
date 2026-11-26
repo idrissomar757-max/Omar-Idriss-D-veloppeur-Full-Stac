@@ -4,21 +4,27 @@
 
     <form class="auth-card" [formGroup]="authForm" (ngSubmit)="submit()">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="/assets/omar-idriss-logo.png" alt="" />
-        </span>
+        <app-brand />
       </div>
 
       <div class="copy">
         <h1 id="auth-title">{{ title() }}</h1>
-        <p>Accède à ton espace April Daisy et retrouve tes projets, demandes et messages.</p>
+        <p>Accède à ton espace Omar Idriss et retrouve tes projets, demandes et messages.</p>
       </div>
 
       <div class="mode-switch" role="group" aria-label="Mode d'authentification">
-        <button type="button" [class.is-active]="mode() === 'login'" (click)="mode() === 'register' && switchMode()">
+        <button
+          type="button"
+          [class.is-active]="mode() === 'login'"
+          (click)="mode() === 'register' && switchMode()"
+        >
           Connexion
         </button>
-        <button type="button" [class.is-active]="mode() === 'register'" (click)="mode() === 'login' && switchMode()">
+        <button
+          type="button"
+          [class.is-active]="mode() === 'register'"
+          (click)="mode() === 'login' && switchMode()"
+        >
           Inscription
         </button>
       </div>
@@ -27,7 +33,7 @@
         @if (mode() === 'register') {
           <label class="field">
             <span>Nom</span>
-            <input type="text" formControlName="name" autocomplete="name" placeholder="April Daisy" />
+            <input type="text" formControlName="name" autocomplete="name" placeholder="Votre nom" />
             @if (fieldError('name')) {
               <small>{{ fieldError('name') }}</small>
             }
@@ -36,7 +42,12 @@
 
         <label class="field">
           <span>Email</span>
-          <input type="email" formControlName="email" autocomplete="email" placeholder="admin@example.com" />
+          <input
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="admin@example.com"
+          />
           @if (fieldError('email')) {
             <small>{{ fieldError('email') }}</small>
           }

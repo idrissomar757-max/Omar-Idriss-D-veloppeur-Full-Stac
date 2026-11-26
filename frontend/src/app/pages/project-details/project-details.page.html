@@ -1,64 +1,78 @@
-<main class="project-details-page">
+<main id="main-content" class="project-details-page" tabindex="-1">
+  <div class="detail-topbar container">
+    <a class="detail-brand" routerLink="/" aria-label="Omar Idriss"><app-brand /></a>
+    <button
+      class="theme-toggle"
+      type="button"
+      (click)="toggleTheme()"
+      [attr.aria-label]="darkMode() ? t('lightTheme') : t('darkTheme')"
+    >
+      {{ darkMode() ? '☼' : '☾' }}
+    </button>
+  </div>
   @if (isLoading()) {
-    <div class="loading-overlay" aria-hidden="true">
-      <span class="loading-dot"></span>
-      <span class="loading-dot"></span>
-      <span class="loading-dot"></span>
-    </div>
+    <div class="loading-overlay" role="status">{{ t('loading') }}</div>
   } @else if (project()) {
     <div class="container">
       <a routerLink="/" fragment="projects" class="back-link">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M19 12H5M12 19l-7-7 7-7"/>
+          <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>
-        Retour aux Projets
+        {{ t('backProjects') }}
       </a>
 
       <header class="project-header">
         <div class="title-row">
-          <h1>{{ project()!.title }}</h1>
+          <h1 appKineticTitle="hero">{{ project()!.title }}</h1>
           @if (project()!.type) {
-            <span class="badge">{{ project()!.type === 'WEB' ? 'Web Booking & Reservation Application' : project()!.type }}</span>
+            <span class="badge">{{ projectType(project()!.type) }}</span>
           }
         </div>
-        <p class="description">{{ project()!.description }}</p>
-        
+        <p class="description">{{ content(project()!.description) }}</p>
+
         @if (project()!.github_url) {
           <a [href]="project()!.github_url" target="_blank" rel="noopener" class="btn-source">
             <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
+              />
             </svg>
-            View Source
+            {{ t('viewSource') }}
           </a>
         }
       </header>
 
-      <div class="cover-image-container">
-        <img [src]="project()!.cover_image || '/assets/project-placeholder.jpg'" alt="{{ project()!.title }} Cover" />
+      <div class="cover-image-container" [class.logo-cover]="isLogoCover(project()!.cover_image)">
+        <img
+          [src]="project()!.cover_image || 'assets/brand/monogram-512.png'"
+          [attr.width]="imageSize(project()!.cover_image)?.[0]"
+          [attr.height]="imageSize(project()!.cover_image)?.[1]"
+          [alt]="t('coverImage') + ' · ' + project()!.title"
+        />
       </div>
 
       <div class="content-grid">
         <div class="main-column">
           @if (project()!.problem) {
             <section class="info-section">
-              <h2>The Problem</h2>
-              <p>{{ project()!.problem }}</p>
+              <h2>{{ t('problem') }}</h2>
+              <p>{{ content(project()!.problem) }}</p>
             </section>
           }
 
           @if (project()!.solution) {
             <section class="info-section">
-              <h2>The Solution</h2>
-              <p>{{ project()!.solution }}</p>
+              <h2>{{ t('solution') }}</h2>
+              <p>{{ content(project()!.solution) }}</p>
             </section>
           }
 
           @if (project()!.key_features && project()!.key_features!.length > 0) {
             <section class="info-section features-list">
-              <h2>Key Features</h2>
+              <h2>{{ t('features') }}</h2>
               <ul>
                 @for (feature of project()!.key_features; track feature) {
-                  <li><span class="bullet">•</span> {{ feature }}</li>
+                  <li><span class="bullet">•</span> {{ content(feature) }}</li>
                 }
               </ul>
             </section>
@@ -68,7 +82,7 @@
         <aside class="sidebar">
           @if (getTechnologies().length > 0) {
             <div class="info-card">
-              <h3>Tech Stack</h3>
+              <h3>{{ t('techStack') }}</h3>
               <div class="tech-tags">
                 @for (tech of getTechnologies(); track tech) {
                   <span class="tech-badge">{{ tech }}</span>
@@ -79,11 +93,11 @@
 
           @if (project()!.impact) {
             <div class="info-card impact-card">
-              <h3>Impact</h3>
-              <h4 class="impact-title">{{ project()!.impact!.title }}</h4>
+              <h3>{{ t('impact') }}</h3>
+              <h4 class="impact-title">{{ content(project()!.impact!.title) }}</h4>
               <ul>
                 @for (point of project()!.impact!.points; track point) {
-                  <li><span class="bullet">•</span> {{ point }}</li>
+                  <li><span class="bullet">•</span> {{ content(point) }}</li>
                 }
               </ul>
             </div>
@@ -93,11 +107,23 @@
 
       @if (project()!.screenshots && project()!.screenshots!.length > 0) {
         <section class="screenshots-section">
-          <h2>Project Screenshots</h2>
+          <h2>{{ t('screenshots') }}</h2>
           <div class="screenshot-grid">
-            @for (screenshot of project()!.screenshots; track screenshot) {
-              <div class="screenshot-wrapper" (click)="openLightbox(screenshot)" role="button" tabindex="0" (keydown.enter)="openLightbox(screenshot)" title="Cliquer pour agrandir">
-                <img [src]="screenshot" alt="Screenshot" loading="lazy" />
+            @for (screenshot of project()!.screenshots; track screenshot; let i = $index) {
+              <button
+                type="button"
+                class="screenshot-wrapper"
+                (click)="openLightbox(screenshot)"
+                [attr.aria-label]="t('enlarge') + ' ' + (i + 1) + ' · ' + project()!.title"
+                aria-haspopup="dialog"
+              >
+                <img
+                  [src]="screenshot"
+                  [attr.width]="imageSize(screenshot)?.[0]"
+                  [attr.height]="imageSize(screenshot)?.[1]"
+                  [alt]="t('screenshot') + ' ' + (i + 1) + ' · ' + project()!.title"
+                  loading="lazy"
+                />
                 <div class="screenshot-zoom-hint" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -106,30 +132,56 @@
                     <line x1="8" y1="11" x2="14" y2="11"></line>
                   </svg>
                 </div>
-              </div>
+              </button>
             }
           </div>
         </section>
       }
     </div>
-
-    @if (selectedImage()) {
-      <div class="lightbox-overlay" (click)="closeLightbox()" role="dialog" aria-modal="true">
-        <div class="lightbox-box" (click)="$event.stopPropagation()">
-          <button class="lightbox-close-btn" (click)="closeLightbox()" aria-label="Fermer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-          <img [src]="selectedImage()!" alt="Agrandissement capture d'écran" class="lightbox-image" />
-        </div>
-      </div>
-    }
   } @else {
     <div class="container not-found">
-      <h2>Project not found</h2>
-      <a routerLink="/" class="btn-primary">Back to Home</a>
+      <h1>{{ t('projectMissing') }}</h1>
+      <p>{{ t('projectMissingText') }}</p>
+      <a routerLink="/" class="btn-primary">{{ t('backHome') }}</a>
     </div>
   }
+  <dialog
+    #lightbox
+    class="lightbox-overlay"
+    aria-labelledby="gallery-title"
+    (click)="onBackdropClick($event)"
+    (close)="onLightboxClosed()"
+    (cancel)="$event.preventDefault(); closeLightbox()"
+  >
+    <div class="lightbox-box">
+      <div class="lightbox-toolbar">
+        <h2 id="gallery-title">{{ t('gallery') }} · {{ project()?.title }}</h2>
+        <button
+          type="button"
+          class="lightbox-close-btn"
+          (click)="closeLightbox()"
+          [attr.aria-label]="t('closeImage')"
+          autofocus
+        >
+          ×
+        </button>
+      </div>
+      @if (selectedImage()) {
+        <img
+          [src]="selectedImage()!"
+          [alt]="t('screenshot') + ' ' + (imageIndex() + 1) + ' · ' + project()?.title"
+          class="lightbox-image"
+        />
+      }
+      <div class="lightbox-navigation">
+        <button type="button" (click)="changeImage(-1)" [attr.aria-label]="t('previousImage')">
+          ←
+        </button>
+        <p role="status" aria-live="polite" aria-atomic="true">
+          {{ imageIndex() + 1 }} {{ t('imageOf') }} {{ project()?.screenshots?.length }}
+        </p>
+        <button type="button" (click)="changeImage(1)" [attr.aria-label]="t('nextImage')">→</button>
+      </div>
+    </div>
+  </dialog>
 </main>

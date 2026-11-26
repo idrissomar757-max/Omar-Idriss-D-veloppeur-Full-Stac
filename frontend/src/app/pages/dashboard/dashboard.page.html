@@ -1,33 +1,44 @@
 <main class="dash">
-
   <!-- ── Sidebar ─────────────────────────────────── -->
   <aside class="dash-sidebar">
     <div class="dash-brand">
-      <img src="/assets/omar-idriss-logo.png" alt="Omar Idriss" />
-      <span>Dashboard</span>
+      <app-brand />
     </div>
 
     <nav class="dash-nav" aria-label="Navigation dashboard">
-      <button [class.active]="activeTab() === 'overview'"   (click)="setTab('overview')">
-        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 11l8-8 8 8M4 9v8h4v-5h4v5h4V9"/></svg>
+      <button [class.active]="activeTab() === 'overview'" (click)="setTab('overview')">
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <path d="M2 11l8-8 8 8M4 9v8h4v-5h4v5h4V9" />
+        </svg>
         Vue d'ensemble
       </button>
-      <button [class.active]="activeTab() === 'projects'"   (click)="setTab('projects')">
-        <svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="3" width="7" height="9" rx="1"/><rect x="11" y="3" width="7" height="5" rx="1"/><rect x="11" y="10" width="7" height="7" rx="1"/><rect x="2" y="14" width="7" height="3" rx="1"/></svg>
+      <button [class.active]="activeTab() === 'projects'" (click)="setTab('projects')">
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <rect x="2" y="3" width="7" height="9" rx="1" />
+          <rect x="11" y="3" width="7" height="5" rx="1" />
+          <rect x="11" y="10" width="7" height="7" rx="1" />
+          <rect x="2" y="14" width="7" height="3" rx="1" />
+        </svg>
         Projets
         @if (stats()?.projects) {
           <span class="dash-badge">{{ stats()!.projects }}</span>
         }
       </button>
-      <button [class.active]="activeTab() === 'skills'"     (click)="setTab('skills')">
-        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM6 8a2 2 0 11-4 0 2 2 0 014 0zM15.35 17c.08-.272.15-.55.15-.837A5.163 5.163 0 0010 11a5.163 5.163 0 00-5.5 5.163c0 .286.07.565.15.837h10.7z"/></svg>
+      <button [class.active]="activeTab() === 'skills'" (click)="setTab('skills')">
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <path
+            d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM6 8a2 2 0 11-4 0 2 2 0 014 0zM15.35 17c.08-.272.15-.55.15-.837A5.163 5.163 0 0010 11a5.163 5.163 0 00-5.5 5.163c0 .286.07.565.15.837h10.7z"
+          />
+        </svg>
         Compétences
         @if (stats()?.skills) {
           <span class="dash-badge">{{ stats()!.skills }}</span>
         }
       </button>
-      <button [class.active]="activeTab() === 'messages'"   (click)="setTab('messages')">
-        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v7a2 2 0 01-2 2H6l-4 4V5z"/></svg>
+      <button [class.active]="activeTab() === 'messages'" (click)="setTab('messages')">
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v7a2 2 0 01-2 2H6l-4 4V5z" />
+        </svg>
         Messages
         @if (stats()?.unread) {
           <span class="dash-badge is-alert">{{ stats()!.unread }}</span>
@@ -42,14 +53,21 @@
         <small>{{ auth.currentUser?.email }}</small>
       </div>
       <button class="dash-logout" (click)="logout()" title="Déconnexion">
-        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 001 1h8a1 1 0 001-1v-2a1 1 0 10-2 0v1H4V5h6v1a1 1 0 102 0V4a1 1 0 00-1-1H3z"/><path d="M13.293 7.293a1 1 0 011.414 0L17 9.586l-2.293 2.293a1 1 0 01-1.414-1.414L14.586 9.5H9a1 1 0 110-2h5.586l-1.293-1.293a1 1 0 010-1.414z"/></svg>
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <path
+            fill-rule="evenodd"
+            d="M3 3a1 1 0 00-1 1v12a1 1 0 001 1h8a1 1 0 001-1v-2a1 1 0 10-2 0v1H4V5h6v1a1 1 0 102 0V4a1 1 0 00-1-1H3z"
+          />
+          <path
+            d="M13.293 7.293a1 1 0 011.414 0L17 9.586l-2.293 2.293a1 1 0 01-1.414-1.414L14.586 9.5H9a1 1 0 110-2h5.586l-1.293-1.293a1 1 0 010-1.414z"
+          />
+        </svg>
       </button>
     </div>
   </aside>
 
   <!-- ── Main Content ────────────────────────────── -->
   <div class="dash-content">
-
     <!-- Loading state -->
     @if (isLoading()) {
       <div class="dash-loading" aria-busy="true">
@@ -63,7 +81,10 @@
       <section class="dash-section" aria-labelledby="overview-title">
         <header class="dash-section-head">
           <div>
-            <h1 id="overview-title">Bonjour, {{ auth.currentUser?.name ? auth.currentUser.name.split(' ')[0] : 'Omar' }} 👋</h1>
+            <h1 id="overview-title">
+              Bonjour,
+              {{ auth.currentUser?.name ? auth.currentUser.name.split(' ')[0] : 'Omar' }} 👋
+            </h1>
             <p>Vue d'ensemble de votre portfolio</p>
           </div>
           <a class="dash-link-btn" href="/home" target="_blank">Voir le site →</a>
@@ -73,7 +94,9 @@
           <div class="stat-card">
             <span>Projets</span>
             <strong>{{ stats()?.projects ?? 0 }}</strong>
-            <small>{{ stats()?.projects === 1 ? '1 publiée' : (stats()?.projects ?? 0) + ' au total' }}</small>
+            <small>{{
+              stats()?.projects === 1 ? '1 publiée' : (stats()?.projects ?? 0) + ' au total'
+            }}</small>
           </div>
           <div class="stat-card">
             <span>Compétences</span>
@@ -156,7 +179,10 @@
                         </div>
                       </td>
                       <td>
-                        <span class="status-pill" [class.is-active]="project.is_published !== false">
+                        <span
+                          class="status-pill"
+                          [class.is-active]="project.is_published !== false"
+                        >
                           {{ project.is_published !== false ? 'Publié' : 'Brouillon' }}
                         </span>
                       </td>
@@ -218,8 +244,11 @@
         <header class="dash-section-head">
           <div>
             <h1 id="messages-title">Messages</h1>
-            <p>{{ sortedMessages().length }} message(s)
-              @if (stats()?.unread) { · <strong class="highlight">{{ stats()!.unread }} non lu(s)</strong> }
+            <p>
+              {{ sortedMessages().length }} message(s)
+              @if (stats()?.unread) {
+                · <strong class="highlight">{{ stats()!.unread }} non lu(s)</strong>
+              }
             </p>
           </div>
         </header>
@@ -239,7 +268,9 @@
                       <span class="message-email">{{ msg.email }}</span>
                     </div>
                     <div class="message-meta">
-                      @if (!msg.is_read) { <span class="unread-dot" aria-label="Non lu"></span> }
+                      @if (!msg.is_read) {
+                        <span class="unread-dot" aria-label="Non lu"></span>
+                      }
                       <small>{{ formatDate(msg.created_at) }}</small>
                     </div>
                   </div>
@@ -254,6 +285,5 @@
         }
       </section>
     }
-
   </div>
 </main>

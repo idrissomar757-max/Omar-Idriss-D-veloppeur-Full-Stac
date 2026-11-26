@@ -1,36 +1,44 @@
-import { Injectable, signal } from '@angular/core';
-import { TranslationSet } from './translation.models';
+import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
+import { Language, TranslationSet } from './translation.models';
+import { INTERFACE_COPY } from './interface-copy';
+import { PORTFOLIO_COPY, contentKey } from './portfolio-copy';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TranslationService {
-  private readonly currentLang = signal<'fr' | 'en' | 'ar' | 'de'>('fr');
+  private readonly document = inject(DOCUMENT);
+  private readonly storageKey = 'portfolio-language';
+  private readonly currentLang = signal<Language>('fr');
 
   public readonly translations: Record<string, TranslationSet> = {
     fr: {
+      ...INTERFACE_COPY.fr,
       eyebrow: 'Portfolio personnel',
       greeting: 'Bonjour,',
       introduction: 'je suis Omar.',
       bio: 'Étudiant en ingénierie informatique, développeur web autodidacte et passionné par les interfaces élégantes, sobres et utiles.',
-      relocationBadge: 'Ouvert à l\'international / Remote',
+      relocationBadge: "Ouvert à l'international / Remote",
       signature: 'Omar Idriss',
-      downloadCV: 'Télécharger CV',
+      downloadCV: 'Télécharger le CV',
       contactMe: 'Me contacter',
       viewProjects: 'Voir mes projets',
       about: 'À propos',
       aboutTitle: 'Concevoir des expériences web claires, rapides et soignées.',
-      aboutText: 'Je construis des interfaces avec une attention particulière au détail, à la lisibilité et à l\'expérience utilisateur. Mon objectif est de transformer des idées en produits web simples à comprendre et agréables à utiliser.',
+      aboutText:
+        "Je construis des interfaces avec une attention particulière au détail, à la lisibilité et à l'expérience utilisateur. Mon objectif est de transformer des idées en produits web simples à comprendre et agréables à utiliser.",
       location: 'Localisation',
       availability: 'Disponibilité',
       focus: 'Focus',
       education: 'Formation',
       services: 'Services',
       servicesTitle: 'Ce que je peux construire.',
-      servicesText: 'Des prestations pensées pour aller vite sans sacrifier la qualité visuelle ni la solidité technique.',
+      servicesText:
+        'Des prestations pensées pour aller vite sans sacrifier la qualité visuelle ni la solidité technique.',
       projects: 'Projets',
       projectsTitle: 'Sélection récente.',
-      projectsText: 'Une base de réalisations pour montrer le niveau d\'exécution attendu sur le portfolio.',
+      projectsText:
+        "Une base de réalisations pour montrer le niveau d'exécution attendu sur le portfolio.",
       skills: 'Compétences',
       skillsTitle: 'Stack & expertise.',
       skillsText: 'Une base technique orientée produit, interface et exécution propre.',
@@ -40,7 +48,8 @@ export class TranslationService {
       testimonialsTitle: 'Retours clients.',
       contact: 'Contact',
       contactTitle: 'Construisons quelque chose de propre.',
-      contactText: 'Une idée, un besoin frontend ou une collaboration à lancer ? Envoie un message, je garde la discussion simple et directe.',
+      contactText:
+        'Une idée, un besoin frontend ou une collaboration à lancer ? Envoie un message, je garde la discussion simple et directe.',
       name: 'Nom',
       email: 'Email',
       subject: 'Sujet',
@@ -48,8 +57,8 @@ export class TranslationService {
       sendMessage: 'Envoyer le message',
       sending: 'Envoi en cours…',
       successMessage: '✓ Message envoyé avec succès — je vous réponds rapidement.',
-      fallbackMessage: 'L\'API n\'est pas accessible. Contactez directement via l\'email à gauche.',
-      errorMessage: 'Envoi impossible pour le moment. Réessayez ou utilisez l\'email direct.',
+      fallbackMessage: "L'API n'est pas accessible. Contactez directement via l'email à gauche.",
+      errorMessage: "Envoi impossible pour le moment. Réessayez ou utilisez l'email direct.",
       home: 'Accueil',
       servicesNav: 'Services',
       projectsNav: 'Projets',
@@ -58,10 +67,10 @@ export class TranslationService {
       login: 'Connexion',
       openToProjects: 'Ouvert aux projets',
       availableOnRequest: 'Disponible sur demande',
-      frontendUI: 'Software Development',
+      frontendUI: 'Développement logiciel',
       computerEngineering: 'Ingénierie informatique',
       france: 'Sfax, Tunisie',
-      featured: 'Featured',
+      featured: 'À la une',
       project: 'Projet',
       published: 'Publié',
       draft: 'Brouillon',
@@ -79,22 +88,23 @@ export class TranslationService {
       noSkills: 'Aucune compétence trouvée. Ajoutez-en depuis le backend.',
       noMessages: 'Aucun message reçu pour le moment.',
       noTestimonials: 'Aucun témoignage pour le moment.',
-      overview: 'Vue d\'ensemble',
-      dashboard: 'Dashboard',
+      overview: "Vue d'ensemble",
+      dashboard: 'Tableau de bord',
       messages: 'Messages',
       requests: 'Demandes',
       hello: 'Bonjour',
-      overviewText: 'Vue d\'ensemble de votre portfolio',
+      overviewText: "Vue d'ensemble de votre portfolio",
       seeWebsite: 'Voir le site →',
       logout: 'Déconnexion',
-      exploreCaseStudy: 'Explorer l\'étude de cas',
+      exploreCaseStudy: "Explorer l'étude de cas",
       allRightsReserved: 'Tous droits réservés.',
       letsWorkTogether: 'Travaillons ensemble.',
     },
     en: {
+      ...INTERFACE_COPY.en,
       eyebrow: 'Personal Portfolio',
       greeting: 'Hello,',
-      introduction: 'I\'m Omar.',
+      introduction: "I'm Omar.",
       bio: 'Computer engineering student, self-taught web developer and passionate about elegant, clean and useful interfaces.',
       relocationBadge: 'Open to worldwide remote & relocation',
       signature: 'Omar Idriss',
@@ -103,17 +113,20 @@ export class TranslationService {
       viewProjects: 'View Projects',
       about: 'About',
       aboutTitle: 'Designing clear, fast and polished web experiences.',
-      aboutText: 'I build interfaces with particular attention to detail, readability and user experience. My goal is to transform ideas into web products that are simple to understand and pleasant to use.',
+      aboutText:
+        'I build interfaces with particular attention to detail, readability and user experience. My goal is to transform ideas into web products that are simple to understand and pleasant to use.',
       location: 'Location',
       availability: 'Availability',
       focus: 'Focus',
       education: 'Education',
       services: 'Services',
       servicesTitle: 'What I can build.',
-      servicesText: 'Services designed to go fast without sacrificing visual quality or technical robustness.',
+      servicesText:
+        'Services designed to go fast without sacrificing visual quality or technical robustness.',
       projects: 'Projects',
       projectsTitle: 'Recent selection.',
-      projectsText: 'A showcase of work to demonstrate the expected execution level on the portfolio.',
+      projectsText:
+        'A showcase of work to demonstrate the expected execution level on the portfolio.',
       skills: 'Skills',
       skillsTitle: 'Stack & expertise.',
       skillsText: 'A technical foundation oriented towards product, interface and clean execution.',
@@ -122,15 +135,16 @@ export class TranslationService {
       testimonials: 'Testimonials',
       testimonialsTitle: 'Client feedback.',
       contact: 'Contact',
-      contactTitle: 'Let\'s build something clean.',
-      contactText: 'An idea, a frontend need or a collaboration to launch? Send me a message, I keep the discussion simple and direct.',
+      contactTitle: "Let's build something clean.",
+      contactText:
+        'An idea, a frontend need or a collaboration to launch? Send me a message, I keep the discussion simple and direct.',
       name: 'Name',
       email: 'Email',
       subject: 'Subject',
       message: 'Message',
       sendMessage: 'Send message',
       sending: 'Sending…',
-      successMessage: '✓ Message sent successfully — I\'ll get back to you quickly.',
+      successMessage: "✓ Message sent successfully — I'll get back to you quickly.",
       fallbackMessage: 'The API is not accessible. Contact directly via the email on the left.',
       errorMessage: 'Sending impossible for now. Try again or use direct email.',
       home: 'Home',
@@ -172,9 +186,10 @@ export class TranslationService {
       logout: 'Logout',
       exploreCaseStudy: 'Explore Case Study',
       allRightsReserved: 'All rights reserved.',
-      letsWorkTogether: 'Let\'s work together.',
+      letsWorkTogether: "Let's work together.",
     },
     ar: {
+      ...INTERFACE_COPY.ar,
       eyebrow: 'معرض أعمال شخصي',
       greeting: 'مرحباً،',
       introduction: 'أنا عمر.',
@@ -186,7 +201,8 @@ export class TranslationService {
       viewProjects: 'عرض مشاريعي',
       about: 'عني',
       aboutTitle: 'تصميم تجارب ويب واضحة وسريعة ومصقولة.',
-      aboutText: 'أقوم ببناء واجهات مع اهتمام خاص بالتفاصيل والقابلية للقراءة وتجربة المستخدم. هدفي هو تحويل الأفكار إلى منتجات ويب بسيطة الفهم وممتعة الاستخدام.',
+      aboutText:
+        'أقوم ببناء واجهات مع اهتمام خاص بالتفاصيل والقابلية للقراءة وتجربة المستخدم. هدفي هو تحويل الأفكار إلى منتجات ويب بسيطة الفهم وممتعة الاستخدام.',
       location: 'الموقع',
       availability: 'التوفر',
       focus: 'التخصص',
@@ -206,7 +222,8 @@ export class TranslationService {
       testimonialsTitle: 'ملاحظات العملاء.',
       contact: 'اتصل',
       contactTitle: 'لنبني شيئاً نظيفاً.',
-      contactText: 'فكرة أو حاجة للواجهة الأمامية أو تعاون للبدء؟ أرسل رسالة، أحافظ على النقاش بسيط ومباشر.',
+      contactText:
+        'فكرة أو حاجة للواجهة الأمامية أو تعاون للبدء؟ أرسل رسالة، أحافظ على النقاش بسيط ومباشر.',
       name: 'الاسم',
       email: 'البريد الإلكتروني',
       subject: 'الموضوع',
@@ -214,7 +231,8 @@ export class TranslationService {
       sendMessage: 'إرسال الرسالة',
       sending: 'جاري الإرسال…',
       successMessage: '✓ تم إرسال الرسالة بنجاح — سأرد عليك بسرعة.',
-      fallbackMessage: 'واجهة برمجة التطبيقات غير متاحة. اتصل مباشرة عبر البريد الإلكتروني على اليسار.',
+      fallbackMessage:
+        'واجهة برمجة التطبيقات غير متاحة. اتصل مباشرة عبر البريد الإلكتروني على اليسار.',
       errorMessage: 'الإرسال مستحيل حالياً. أعد المحاولة أو استخدم البريد الإلكتروني المباشر.',
       home: 'الرئيسية',
       servicesNav: 'الخدمات',
@@ -258,38 +276,44 @@ export class TranslationService {
       letsWorkTogether: 'دعنا نعمل معاً.',
     },
     de: {
+      ...INTERFACE_COPY.de,
       eyebrow: 'Persönliches Portfolio',
       greeting: 'Hallo,',
       introduction: 'ich bin Omar.',
       bio: 'Student der Informatik, autodidaktischer Webentwickler und leidenschaftlich für elegante, saubere und nützliche Oberflächen.',
       relocationBadge: 'Offen für weltweite Remote-Arbeit & Umzug',
       signature: 'Omar Idriss',
-      downloadCV: 'Lebenslauf Herunterladen',
+      downloadCV: 'Lebenslauf herunterladen',
       contactMe: 'Kontaktiere mich',
       viewProjects: 'Meine Projekte ansehen',
       about: 'Über mich',
       aboutTitle: 'Klare, schnelle und gepflegte Web-Erlebnisse gestalten.',
-      aboutText: 'Ich baue Oberflächen mit besonderem Augenmerk auf Details, Lesbarkeit und Benutzererfahrung. Mein Ziel ist es, Ideen in Web-Produkte zu verwandeln, die einfach zu verstehen und angenehm zu nutzen sind.',
+      aboutText:
+        'Ich baue Oberflächen mit besonderem Augenmerk auf Details, Lesbarkeit und Benutzererfahrung. Mein Ziel ist es, Ideen in Web-Produkte zu verwandeln, die einfach zu verstehen und angenehm zu nutzen sind.',
       location: 'Standort',
       availability: 'Verfügbarkeit',
       focus: 'Fokus',
       education: 'Ausbildung',
       services: 'Dienstleistungen',
       servicesTitle: 'Was ich bauen kann.',
-      servicesText: 'Dienstleistungen, die darauf ausgelegt sind, schnell zu sein, ohne visuelle Qualität oder technische Robustheit zu opfern.',
+      servicesText:
+        'Dienstleistungen, die darauf ausgelegt sind, schnell zu sein, ohne visuelle Qualität oder technische Robustheit zu opfern.',
       projects: 'Projekte',
       projectsTitle: 'Aktuelle Auswahl.',
-      projectsText: 'Eine Auswahl von Arbeiten, um das erwartete Ausführungsniveau im Portfolio zu zeigen.',
+      projectsText:
+        'Eine Auswahl von Arbeiten, um das erwartete Ausführungsniveau im Portfolio zu zeigen.',
       skills: 'Fähigkeiten',
       skillsTitle: 'Stack & Expertise.',
-      skillsText: 'Ein technisches Fundament, das auf Produkt, Oberfläche und saubere Ausführung ausgerichtet ist.',
+      skillsText:
+        'Ein technisches Fundament, das auf Produkt, Oberfläche und saubere Ausführung ausgerichtet ist.',
       timeline: 'Werdegang',
       timelineTitle: 'Ausbildung & Erfahrung.',
       testimonials: 'Referenzen',
       testimonialsTitle: 'Kundenfeedback.',
       contact: 'Kontakt',
       contactTitle: 'Lassen Sie uns etwas Sauberes bauen.',
-      contactText: 'Eine Idee, ein Frontend-Bedarf oder eine Zusammenarbeit? Senden Sie mir eine Nachricht, ich halte die Diskussion einfach und direkt.',
+      contactText:
+        'Eine Idee, ein Frontend-Bedarf oder eine Zusammenarbeit? Senden Sie mir eine Nachricht, ich halte die Diskussion einfach und direkt.',
       name: 'Name',
       email: 'E-Mail',
       subject: 'Betreff',
@@ -297,8 +321,10 @@ export class TranslationService {
       sendMessage: 'Nachricht senden',
       sending: 'Senden…',
       successMessage: '✓ Nachricht erfolgreich gesendet — Ich werde Ihnen schnell antworten.',
-      fallbackMessage: 'Die API ist nicht zugänglich. Kontaktieren Sie mich direkt per E-Mail links.',
-      errorMessage: 'Senden momentan nicht möglich. Versuchen Sie es erneut oder verwenden Sie die direkte E-Mail.',
+      fallbackMessage:
+        'Die API ist nicht zugänglich. Kontaktieren Sie mich direkt per E-Mail links.',
+      errorMessage:
+        'Senden momentan nicht möglich. Versuchen Sie es erneut oder verwenden Sie die direkte E-Mail.',
       home: 'Startseite',
       servicesNav: 'Dienstleistungen',
       projectsNav: 'Projekte',
@@ -307,7 +333,7 @@ export class TranslationService {
       login: 'Anmelden',
       openToProjects: 'Offen für Projekte',
       availableOnRequest: 'Auf Anfrage verfügbar',
-      frontendUI: 'Software Development',
+      frontendUI: 'Softwareentwicklung',
       computerEngineering: 'Informatik',
       france: 'Sfax, Tunesien',
       featured: 'Empfohlen',
@@ -346,8 +372,54 @@ export class TranslationService {
     return this.translations[this.currentLang()]?.[key] ?? this.translations['en'][key] ?? key;
   }
 
-  public setLanguage(lang: 'fr' | 'en' | 'ar' | 'de'): void {
+  constructor() {
+    let saved: string | null = null;
+    try {
+      saved = this.document.defaultView?.localStorage.getItem(this.storageKey) ?? null;
+    } catch {
+      // Language switching also works when browser storage is unavailable.
+    }
+    this.applyLanguage(this.isLanguage(saved) ? saved : 'fr');
+  }
+
+  public content(value: string | null | undefined): string {
+    const lang = this.currentLang();
+    return value ? (PORTFOLIO_COPY.get(contentKey(value))?.[lang] ?? value) : '';
+  }
+
+  public projectType(type: string | null | undefined): string {
+    switch (type) {
+      case 'DESKTOP':
+        return this.t('projectDesktop');
+      case 'WEB':
+        return this.t('projectWeb');
+      case 'CAMPUS':
+        return this.t('projectCampus');
+      case 'GAME':
+        return this.t('projectGame');
+      default:
+        return type ?? '';
+    }
+  }
+
+  public setLanguage(lang: Language): void {
+    if (!this.isLanguage(lang)) return;
+    this.applyLanguage(lang);
+    try {
+      this.document.defaultView?.localStorage.setItem(this.storageKey, lang);
+    } catch {
+      // Storage is optional; the active page remains translated.
+    }
+  }
+
+  private applyLanguage(lang: Language): void {
     this.currentLang.set(lang);
+    this.document.documentElement.lang = lang;
+    this.document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }
+
+  private isLanguage(value: unknown): value is Language {
+    return value === 'fr' || value === 'en' || value === 'ar' || value === 'de';
   }
 
   public get currentLanguage(): string {

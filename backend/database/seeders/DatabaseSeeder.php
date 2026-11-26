@@ -2,17 +2,15 @@
 
 namespace Database\Seeders;
 
+use App\Models\ClientRequest;
+use App\Models\Experience;
+use App\Models\Profile;
+use App\Models\Service;
+use App\Models\Skill;
+use App\Models\Transaction;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use App\Models\User;
-use App\Models\Profile;
-use App\Models\Skill;
-use App\Models\Experience;
-use App\Models\Project;
-use App\Models\Service;
-use App\Models\ClientRequest;
-use App\Models\Transaction;
-use App\Models\Testimonial;
 
 class DatabaseSeeder extends Seeder
 {
@@ -21,8 +19,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(ProjectSeeder::class);
+
+        // Demo accounts and client data are only created in local and test environments.
+        if (! app()->environment('local', 'testing')) {
+            return;
+        }
+
         // 1. Users
-        $admin = User::updateOrCreate(
+        $admin = User::firstOrCreate(
             ['email' => 'admin@example.com'],
             [
                 'name' => 'Admin User',
@@ -31,7 +36,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $user = User::updateOrCreate(
+        $user = User::firstOrCreate(
             ['email' => 'john.doe@example.com'],
             [
                 'name' => 'John Doe',
@@ -41,7 +46,7 @@ class DatabaseSeeder extends Seeder
         );
 
         // 2. Profile
-        $profile = Profile::updateOrCreate(
+        $profile = Profile::firstOrCreate(
             ['user_id' => $admin->id],
             [
                 'bio' => 'Développeur Full-Stack Passionné',
@@ -51,93 +56,36 @@ class DatabaseSeeder extends Seeder
         );
 
         // 3. Skills
-        Skill::where('profile_id', $profile->id)->delete();
-
-        Skill::create([
-            'profile_id' => $profile->id,
-            'name' => 'Laravel',
-            'level' => 90,
-            'category' => 'Back-end',
-        ]);
-        Skill::create([
-            'profile_id' => $profile->id,
-            'name' => 'Angular',
-            'level' => 85,
-            'category' => 'Front-end',
-        ]);
-        Skill::create([
-            'profile_id' => $profile->id,
-            'name' => 'MySQL',
-            'level' => 80,
-            'category' => 'Database',
-        ]);
+        foreach ([
+            'Laravel' => ['level' => 90, 'category' => 'Back-end'],
+            'Angular' => ['level' => 85, 'category' => 'Front-end'],
+            'MySQL' => ['level' => 80, 'category' => 'Database'],
+        ] as $name => $attributes) {
+            Skill::firstOrCreate(
+                ['profile_id' => $profile->id, 'name' => $name],
+                $attributes
+            );
+        }
 
         // 4. Experiences
-        // Delete any existing experiences for this profile first to avoid duplicates
-        Experience::where('profile_id', $profile->id)->delete();
-        
-        Experience::create([
-            'profile_id' => $profile->id,
-            'type' => 'JOB',
-            'title' => 'Full-Stack Developer',
-            'company' => 'North American',
-            'location' => 'Sfax',
-            'start_date' => '2024-01-01',
-            'end_date' => null,
-            'is_current' => true,
-            'description' => 'Genie Logiciel Et System D information',
-        ]);
-
-        // 5. Projects
-        Project::updateOrCreate(
-            ['slug' => 'scolaria'],
+        Experience::firstOrCreate(
             [
-                'title' => 'Scolaria',
-                'description' => 'A comprehensive school manager desktop application built with JavaFX and SQL for tracking academic performance and records.',
-                'content' => 'Desktop application for managing school operations, student records, and academic performance tracking.',
-                'technologies' => ["Java", "JavaFX", "MySQL", "JDBC"],
-                'is_featured' => true,
-                'is_published' => true,
-                'sort_order' => 1,
-                'type' => 'DESKTOP',
-                'cover_image' => '/assets/projects/scolaria.jpg',
-            ]
-        );
-        Project::updateOrCreate(
-            ['slug' => 'matchup'],
+                'profile_id' => $profile->id,
+                'type' => 'JOB',
+                'title' => 'Full-Stack Developer',
+                'company' => 'North American',
+                'start_date' => '2024-01-01',
+            ],
             [
-                'title' => 'MatchUp',
-                'description' => 'A robust booking and reservation platform built on C# and .NET with SQL Server backend integration.',
-                'content' => 'Web platform for booking and reservation management with real-time availability.',
-                'technologies' => ["C#", ".NET", "SQL Server", "Entity Framework"],
-                'is_featured' => true,
-                'is_published' => true,
-                'sort_order' => 2,
-                'type' => 'WEB',
-                'cover_image' => '/assets/projects/matchup.jpg',
-            ]
-        );
-        Project::updateOrCreate(
-            ['slug' => 'clubify'],
-            [
-                'title' => 'Clubify',
-                'description' => 'A platform designed to help university students discover clubs, join events, and manage campus communities.',
-                'content' => 'Campus management platform for student organizations and events.',
-                'technologies' => ["PHP", "MySQL", "JavaScript", "Bootstrap"],
-                'is_featured' => false,
-                'is_published' => true,
-                'sort_order' => 3,
-                'type' => 'CAMPUS',
-                'cover_image' => '/assets/projects/clubify.jpg',
+                'location' => 'Sfax',
+                'end_date' => null,
+                'is_current' => true,
+                'description' => 'Genie Logiciel Et System D information',
             ]
         );
 
-        // Delete Portfolio 2.0 and E-commerce Pro if they exist
-        Project::where('title', 'Portfolio 2.0')->delete();
-        Project::where('title', 'E-commerce Pro')->delete();
-
-        // 6. Services
-        $service1 = Service::updateOrCreate(
+        // 5. Services
+        $service1 = Service::firstOrCreate(
             ['slug' => 'dev-web'],
             [
                 'title' => 'Développement Web Sur-mesure',
@@ -145,7 +93,7 @@ class DatabaseSeeder extends Seeder
                 'price_range' => '1500€ - 5000€',
             ]
         );
-        $service2 = Service::updateOrCreate(
+        Service::firstOrCreate(
             ['slug' => 'consulting'],
             [
                 'title' => 'Consulting Technique',
@@ -154,8 +102,8 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 7. Requests
-        $request1 = ClientRequest::updateOrCreate(
+        // 6. Requests
+        $request1 = ClientRequest::firstOrCreate(
             [
                 'user_id' => $user->id,
                 'title' => 'Création d\'un site vitrine',
@@ -165,7 +113,7 @@ class DatabaseSeeder extends Seeder
                 'status' => 'PENDING',
             ]
         );
-        $request2 = ClientRequest::updateOrCreate(
+        ClientRequest::firstOrCreate(
             [
                 'user_id' => $user->id,
                 'title' => 'Application de gestion',
@@ -176,8 +124,8 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 8. Transactions
-        Transaction::updateOrCreate(
+        // 7. Transactions
+        Transaction::firstOrCreate(
             [
                 'user_id' => $user->id,
                 'request_id' => $request1->id,
@@ -189,7 +137,6 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-
-        $this->command->info('Database seeded successfully!');
+        $this->command?->info('Database seeded successfully!');
     }
 }

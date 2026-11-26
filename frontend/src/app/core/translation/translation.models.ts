@@ -1,4 +1,8 @@
-export interface TranslationSet {
+import type { InterfaceCopy } from './interface-copy';
+
+export type Language = 'fr' | 'en' | 'ar' | 'de';
+
+export interface TranslationSet extends InterfaceCopy {
   eyebrow: string;
   greeting: string;
   introduction: string;

@@ -5,18 +5,14 @@ import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { PortfolioService } from '../../core/portfolio/portfolio.service';
-import {
-  DashboardData,
-  Message,
-  Project,
-  Skill,
-} from '../../core/portfolio/portfolio.models';
+import { BrandComponent } from '../../shared/brand/brand.component';
+import { DashboardData, Message, Project, Skill } from '../../core/portfolio/portfolio.models';
 
 type DashTab = 'overview' | 'projects' | 'skills' | 'messages';
 
 @Component({
   selector: 'app-dashboard-page',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, BrandComponent],
   templateUrl: './dashboard.page.html',
   styleUrl: './dashboard.page.css',
 })
@@ -44,13 +40,13 @@ export class DashboardPage {
   });
 
   protected readonly sortedMessages = computed(() =>
-    [...(this.data()?.messages ?? [])].sort((a, b) =>
-      new Date(b.created_at ?? 0).getTime() - new Date(a.created_at ?? 0).getTime()
-    )
+    [...(this.data()?.messages ?? [])].sort(
+      (a, b) => new Date(b.created_at ?? 0).getTime() - new Date(a.created_at ?? 0).getTime(),
+    ),
   );
 
   protected readonly publishedProjects = computed(() =>
-    (this.data()?.projects ?? []).filter((p) => p.is_published !== false)
+    (this.data()?.projects ?? []).filter((p) => p.is_published !== false),
   );
 
   constructor() {
@@ -93,7 +89,10 @@ export class DashboardPage {
         const p = JSON.parse(project.technologies);
         return Array.isArray(p) ? p : [];
       } catch {
-        return project.technologies.split(',').map((t) => t.trim()).filter(Boolean);
+        return project.technologies
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean);
       }
     }
     return [];

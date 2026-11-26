@@ -10,5 +10,13 @@ class Skill extends Model
 
     protected $fillable = ['profile_id', 'name', 'level', 'category', 'icon_url', 'sort_order'];
 
-    public function profile() { return $this->belongsTo(Profile::class); }
+    protected function casts(): array
+    {
+        return ['level' => 'integer', 'sort_order' => 'integer'];
+    }
+
+    public function profile()
+    {
+        return $this->belongsTo(Profile::class);
+    }
 }

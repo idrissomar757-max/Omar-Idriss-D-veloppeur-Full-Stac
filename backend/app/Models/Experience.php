@@ -8,7 +8,15 @@ class Experience extends Model
 {
     //
 
-    protected $fillable = ['profile_id', 'type', 'title', 'company', 'location', 'start_date', 'end_date', 'description'];
+    protected $fillable = ['profile_id', 'type', 'title', 'company', 'location', 'start_date', 'end_date', 'is_current', 'description'];
 
-    public function profile() { return $this->belongsTo(Profile::class); }
+    protected function casts(): array
+    {
+        return ['is_current' => 'boolean'];
+    }
+
+    public function profile()
+    {
+        return $this->belongsTo(Profile::class);
+    }
 }

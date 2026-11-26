@@ -20,43 +20,58 @@ class SkillController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'profile_id' => 'required|integer|exists:profiles,id',
             'name' => 'required|string|max:255',
-            'level' => 'nullable|string|max:50',
-            'category' => 'nullable|string|max:100',
+            'level' => 'sometimes|required|integer|between:0,100',
+            'category' => 'nullable|string|max:255',
+            'icon_url' => 'nullable|string|max:255',
+            'sort_order' => 'integer|min:0',
         ]);
-        
+
         $skill = Skill::create($validated);
+
         return response()->json($skill, 201);
     }
 
     public function show($id)
     {
         $skill = Skill::find($id);
-        if (!$skill) return response()->json(['message' => 'Non trouvé'], 404);
-        
+        if (! $skill) {
+            return response()->json(['message' => 'Non trouvé'], 404);
+        }
+
         return response()->json($skill, 200);
     }
 
     public function update(Request $request, $id)
     {
         $skill = Skill::find($id);
-        if (!$skill) return response()->json(['message' => 'Non trouvé'], 404);
+        if (! $skill) {
+            return response()->json(['message' => 'Non trouvé'], 404);
+        }
 
         $validated = $request->validate([
-            'name' => 'nullable|string|max:255',
-            'level' => 'nullable|string|max:50',
-            'category' => 'nullable|string|max:100',
+            'profile_id' => 'sometimes|required|integer|exists:profiles,id',
+            'name' => 'sometimes|required|string|max:255',
+            'level' => 'sometimes|required|integer|between:0,100',
+            'category' => 'nullable|string|max:255',
+            'icon_url' => 'nullable|string|max:255',
+            'sort_order' => 'integer|min:0',
         ]);
         $skill->update($validated);
+
         return response()->json($skill, 200);
     }
 
     public function destroy($id)
     {
         $skill = Skill::find($id);
-        if (!$skill) return response()->json(['message' => 'Non trouvé'], 404);
+        if (! $skill) {
+            return response()->json(['message' => 'Non trouvé'], 404);
+        }
 
         $skill->delete();
+
         return response()->json(['message' => 'Supprimé avec succès'], 200);
     }
 }

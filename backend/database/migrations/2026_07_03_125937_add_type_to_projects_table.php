@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('projects', function (Blueprint $table) {
-            $table->string('type')->nullable()->after('sort_order');
-        });
+        if (! Schema::hasColumn('projects', 'type')) {
+            Schema::table('projects', function (Blueprint $table) {
+                $table->string('type')->nullable()->after('sort_order');
+            });
+        }
     }
 
     /**
@@ -21,8 +23,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('projects', function (Blueprint $table) {
-            $table->dropColumn('type');
-        });
+        if (Schema::hasColumn('projects', 'type')) {
+            Schema::table('projects', function (Blueprint $table) {
+                $table->dropColumn('type');
+            });
+        }
     }
 };

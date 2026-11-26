@@ -1,0 +1,107 @@
+<div class="experience-journey">
+  <div class="journey-atmosphere" aria-hidden="true">
+    <svg viewBox="0 0 1400 850" preserveAspectRatio="xMidYMid slice" class="journey-constellation">
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <path
+          d="M0 160 150 82 275 210 75 358 0 160M150 82 415 24 275 210 535 125M75 358 184 530 0 680 75 358M184 530 390 730 90 850M0 680 390 730M1100 0 1040 155 1230 90 1400 220 1040 155 1190 358 1400 220M1190 358 1095 610 1400 535 1190 358M1095 610 1260 760 1400 535M1260 760 1400 850M1040 155 880 65M1095 610 895 800"
+        />
+      </g>
+      <g fill="currentColor">
+        <circle cx="150" cy="82" r="4" />
+        <circle cx="275" cy="210" r="3" />
+        <circle cx="75" cy="358" r="4" />
+        <circle cx="184" cy="530" r="3" />
+        <circle cx="390" cy="730" r="4" />
+        <circle cx="1040" cy="155" r="4" />
+        <circle cx="1230" cy="90" r="3" />
+        <circle cx="1190" cy="358" r="4" />
+        <circle cx="1095" cy="610" r="4" />
+        <circle cx="1260" cy="760" r="3" />
+        <circle cx="620" cy="110" r="2" />
+        <circle cx="885" cy="365" r="2" />
+        <circle cx="390" cy="460" r="2" />
+        <circle cx="705" cy="730" r="2" />
+      </g>
+    </svg>
+    <span class="journey-code code-left">&lt;/&gt;</span
+    ><span class="journey-code code-right">&#123; &#125;</span>
+  </div>
+
+  <header class="journey-heading">
+    <h2 id="timeline-title" appKineticTitle="section">{{ t('timelineTitle') }}</h2>
+  </header>
+
+  <div class="journey-viewport">
+    <ol class="journey-track">
+      @for (entry of entries(); track entry.id; let i = $index) {
+        <li
+          class="journey-entry"
+          [class.is-current]="activeIndex() === i"
+          [class.is-past]="activeIndex() > i"
+          [attr.aria-current]="activeIndex() === i ? 'step' : null"
+        >
+          <span class="journey-node" aria-hidden="true"></span>
+          <div class="journey-chip" aria-hidden="true">
+            <div class="chip-object">
+              <span class="chip-pins pins-top"></span><span class="chip-pins pins-bottom"></span>
+              <span class="chip-pins pins-left"></span><span class="chip-pins pins-right"></span>
+              <div class="chip-face">
+                <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2">
+                  @if (entry.type === 'EDUCATION') {
+                    <path d="m3 14 21-10 21 10-21 10L3 14Zm9 5v10c8 6 16 6 24 0V19M44 15v15" />
+                  } @else {
+                    <path d="m15 10-11 10 11 10m18-20 11 10-11 10M28 5l-8 30" />
+                  }
+                </svg>
+                <span>{{ entry.company }}</span>
+              </div>
+            </div>
+          </div>
+          <article class="journey-details">
+            <div class="journey-meta">
+              <span class="journey-type">{{
+                entry.type === 'EDUCATION' ? t('education') : t('experienceWork')
+              }}</span>
+              <span class="journey-period"
+                ><bdi>{{ period(entry) }}</bdi></span
+              >
+            </div>
+            <h3>{{ content(entry.title) }}</h3>
+            <div class="journey-company">
+              @if (entry.logo) {
+                <img [src]="entry.logo" alt="" width="48" height="32" class="journey-logo" />
+              }
+              <span
+                >{{ content(entry.company)
+                }}{{ entry.location ? ' · ' + content(entry.location) : '' }}</span
+              >
+            </div>
+            @if (entry.description) {
+              <p>{{ content(entry.description) }}</p>
+            }
+            @if (entry.description?.includes('Certifié')) {
+              <a
+                class="journey-certificate"
+                href="https://www.linkedin.com/in/omar-idriss-a76217365/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  aria-hidden="true"
+                >
+                  <path d="M20 11a8 8 0 1 1-5-7M10 11l3 3 8-9" />
+                </svg>
+                <span>{{ t('experienceCertificate') }}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            }
+          </article>
+        </li>
+      }
+    </ol>
+  </div>
+</div>

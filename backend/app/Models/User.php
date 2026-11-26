@@ -20,7 +20,6 @@ class User extends Authenticatable
      * @var list<string>
      */
 
-
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -29,6 +28,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'two_factor_secret',
     ];
 
     /**
@@ -41,17 +41,49 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
     }
 
     protected $fillable = ['name', 'email', 'password', 'avatar', 'two_factor_secret', 'is_active'];
 
-    public function profile() { return $this->hasOne(Profile::class); }
-    public function requests() { return $this->hasMany(ClientRequest::class, 'user_id'); }
-    public function transactions() { return $this->hasMany(Transaction::class); }
-    public function calendarEvents() { return $this->hasMany(CalendarEvent::class); }
-    public function testimonials() { return $this->hasMany(Testimonial::class); }
-    public function messages() { return $this->hasMany(Message::class); }
-    public function notifications() { return $this->hasMany(Notification::class); }
-    public function chatSessions() { return $this->hasMany(ChatSession::class); }
+    public function profile()
+    {
+        return $this->hasOne(Profile::class);
+    }
+
+    public function requests()
+    {
+        return $this->hasMany(ClientRequest::class, 'user_id');
+    }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    public function calendarEvents()
+    {
+        return $this->hasMany(CalendarEvent::class);
+    }
+
+    public function testimonials()
+    {
+        return $this->hasMany(Testimonial::class);
+    }
+
+    public function messages()
+    {
+        return $this->hasMany(Message::class);
+    }
+
+    public function notifications()
+    {
+        return $this->hasMany(Notification::class);
+    }
+
+    public function chatSessions()
+    {
+        return $this->hasMany(ChatSession::class);
+    }
 }

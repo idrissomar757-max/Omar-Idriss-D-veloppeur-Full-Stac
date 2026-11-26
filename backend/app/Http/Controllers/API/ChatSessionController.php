@@ -5,52 +5,72 @@ namespace App\Http\Controllers\API;
 use App\Http\Controllers\Controller;
 use App\Models\ChatSession;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class ChatSessionController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return response()->json(ChatSession::all(), 200);
+        return response()->json(ChatSession::visibleTo($request->user())->get(), 200);
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title' => 'nullable|string|max:255',
-            'status' => 'nullable|string|max:50',
+            'user_id' => 'missing',
+            'session_token' => 'missing',
+            'messages' => 'nullable|array|max:200',
+            'messages.*.role' => 'required|in:user,assistant,system',
+            'messages.*.content' => 'required|string|max:10000',
+            'tokens_used' => 'sometimes|required|integer|min:0',
         ]);
-        
+        $validated['user_id'] = $request->user()->id;
+        $validated['session_token'] = (string) Str::uuid();
+
         $chatSession = ChatSession::create($validated);
-        return response()->json($chatSession, 201);
+
+        return response()->json($chatSession->refresh(), 201);
     }
 
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        $chatSession = ChatSession::find($id);
-        if (!$chatSession) return response()->json(['message' => 'Non trouvé'], 404);
-        
+        $chatSession = ChatSession::visibleTo($request->user())->find($id);
+        if (! $chatSession) {
+            return response()->json(['message' => 'Non trouvé'], 404);
+        }
+
         return response()->json($chatSession, 200);
     }
 
     public function update(Request $request, $id)
     {
-        $chatSession = ChatSession::find($id);
-        if (!$chatSession) return response()->json(['message' => 'Non trouvé'], 404);
+        $chatSession = ChatSession::visibleTo($request->user())->find($id);
+        if (! $chatSession) {
+            return response()->json(['message' => 'Non trouvé'], 404);
+        }
 
         $validated = $request->validate([
-            'title' => 'nullable|string|max:255',
-            'status' => 'nullable|string|max:50',
+            'user_id' => 'missing',
+            'session_token' => 'missing',
+            'messages' => 'nullable|array|max:200',
+            'messages.*.role' => 'required|in:user,assistant,system',
+            'messages.*.content' => 'required|string|max:10000',
+            'tokens_used' => 'sometimes|required|integer|min:0',
         ]);
         $chatSession->update($validated);
+
         return response()->json($chatSession, 200);
     }
 
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        $chatSession = ChatSession::find($id);
-        if (!$chatSession) return response()->json(['message' => 'Non trouvé'], 404);
+        $chatSession = ChatSession::visibleTo($request->user())->find($id);
+        if (! $chatSession) {
+            return response()->json(['message' => 'Non trouvé'], 404);
+        }
 
         $chatSession->delete();
+
         return response()->json(['message' => 'Supprimé avec succès'], 200);
     }
 }
