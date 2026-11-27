@@ -19,3 +19,7 @@ Thumbs.db
 
 # Local performance captures and isolated browser profiles
 .performance/
+# Skipper — machine-local artifacts (hook scratch + derived index), never commit
+.claude/.skipper-*
+.skipper/*
+!.skipper/receipts/
