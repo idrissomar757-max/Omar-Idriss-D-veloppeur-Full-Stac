@@ -23,6 +23,8 @@ export const INTERFACE_COPY = {
     invalidValue: 'Vérifiez cette valeur.',
     contactHint: 'Tous les champs sont obligatoires.',
     emailFallback: 'Envoyer par email',
+    emailHandoff:
+      'Votre messagerie s’ouvre avec le message prérempli. Envoyez-le pour terminer.',
     backProjects: 'Retour aux projets',
     viewSource: 'Voir le code',
     viewDemo: 'Voir la démo',
@@ -68,6 +70,7 @@ export const INTERFACE_COPY = {
     invalidValue: 'Check this value.',
     contactHint: 'All fields are required.',
     emailFallback: 'Send by email',
+    emailHandoff: 'Your email app opens with the message filled in. Send it to finish.',
     backProjects: 'Back to projects',
     viewSource: 'View source',
     viewDemo: 'View demo',
@@ -112,6 +115,7 @@ export const INTERFACE_COPY = {
     invalidValue: 'تحقق من هذه القيمة.',
     contactHint: 'جميع الحقول مطلوبة.',
     emailFallback: 'إرسال بالبريد الإلكتروني',
+    emailHandoff: 'سيفتح تطبيق البريد مع الرسالة جاهزة. أرسلها لإتمام العملية.',
     backProjects: 'العودة إلى المشاريع',
     viewSource: 'عرض الكود',
     viewDemo: 'عرض الموقع',
@@ -156,6 +160,8 @@ export const INTERFACE_COPY = {
     invalidValue: 'Prüfen Sie diesen Wert.',
     contactHint: 'Alle Felder sind erforderlich.',
     emailFallback: 'Per E-Mail senden',
+    emailHandoff:
+      'Ihr E-Mail-Programm öffnet sich mit der ausgefüllten Nachricht. Bitte absenden.',
     backProjects: 'Zurück zu den Projekten',
     viewSource: 'Quellcode ansehen',
     viewDemo: 'Demo ansehen',

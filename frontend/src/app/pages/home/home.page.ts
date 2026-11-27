@@ -39,7 +39,7 @@ import { ServiceRevealDirective } from '../../shared/motion/service-reveal.direc
 import { PortfolioAtmosphereComponent } from '../../shared/motion/portfolio-atmosphere.component';
 import { ScrollSceneDirective } from '../../shared/motion/scroll-scene.directive';
 
-type ContactStatus = 'idle' | 'sending' | 'sent' | 'fallback' | 'error';
+type ContactStatus = 'idle' | 'sending' | 'sent' | 'email' | 'fallback' | 'error';
 
 @Component({
   selector: 'app-home-page',
@@ -468,6 +468,12 @@ export class HomePage implements AfterViewInit, OnDestroy {
       this.host.nativeElement
         .querySelector('.contact-form input.ng-invalid, .contact-form textarea.ng-invalid')
         ?.focus();
+      return;
+    }
+
+    if (!this.portfolio.canSendMessages) {
+      this.contactStatus.set('email');
+      window.open(this.mailtoHref, '_self');
       return;
     }
 

@@ -42,7 +42,6 @@ export const FALLBACK_PROJECTS: Project[] = [
       sort_order: 2,
       type: 'WEB',
       cover_image: 'assets/projects/matchup-main.png',
-      github_url: 'https://github.com/idrissomar757-max/MatchUp',
       problem: 'Managing booking schedules and client reservations manually leads to scheduling conflicts, missed appointments, and high administrative overhead.',
       solution: 'A centralized scheduling platform leveraging C# and .NET with SQL Server database connectivity to allow clients and admins to register, browse, and book slots in real time.',
       key_features: [

@@ -26,6 +26,8 @@ import { toAssetPath } from './project-media';
 export class PortfolioService {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = inject(API_URL);
+  /** False on static hosting: the contact form then hands the message to the email app. */
+  readonly canSendMessages = !!this.apiUrl;
 
   getPublicPortfolio(): Observable<PublicPortfolioData> {
     return forkJoin({

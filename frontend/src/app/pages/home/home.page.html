@@ -918,6 +918,9 @@
       >
         @if (contactStatus() === 'sent') {
           <p>{{ t('successMessage') }}</p>
+        } @else if (contactStatus() === 'email') {
+          <p>{{ t('emailHandoff') }}</p>
+          <a [href]="mailtoHref">{{ t('emailFallback') }} ↗</a>
         } @else if (contactStatus() === 'fallback' || contactStatus() === 'error') {
           <p>{{ t('errorMessage') }}</p>
           <a [href]="mailtoHref">{{ t('emailFallback') }} ↗</a>
