@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
+  // Must match the Worker name chosen in the Cloudflare dashboard.
+  "name": "omar-idriss-portfolio",
+  "compatibility_date": "2026-11-26",
+  "assets": {
+    "directory": "./dist/frontend/browser",
+    // Direct links such as /projects/drivana are answered with index.html.
+    "not_found_handling": "single-page-application",
+  },
+}
