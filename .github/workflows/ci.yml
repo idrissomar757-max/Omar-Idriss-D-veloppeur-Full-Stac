@@ -1,6 +1,6 @@
 name: Frontend checks
 
-# Hosting is handled by Cloudflare; this workflow only verifies the frontend.
+# Hosting is handled outside GitHub (Vercel); this workflow only verifies the frontend.
 on:
   push:
     branches:
